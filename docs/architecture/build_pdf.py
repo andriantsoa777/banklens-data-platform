@@ -284,7 +284,7 @@ PAGES.append(page(5, "Data engineering · qualité", "Qualité, sécurité et go
     <div class="card mini"><h4>RGPD par conception</h4><p>Nom, prénom et téléphone ne quittent jamais la couche bronze ; l'e-mail devient une empreinte
     SHA-256 (rapprochements possibles, identité illisible). Un test automatisé vérifie qu'aucune colonne personnelle n'existe en silver, gold ou ml.</p></div>
     <div class="card mini"><h4>Observabilité</h4><p>Journal des exécutions (<span class="mono">ops.pipeline_runs</span>, <span class="mono">ops.task_runs</span>),
-    manifeste d'ingestion, table <span class="mono">ops_data_quality</span>, résultats dbt exportés et affichés dans l'onglet « Plateforme ».</p></div>
+    manifeste d'ingestion, table <span class="mono">ops_data_quality</span>, résultats dbt exportés avec chaque exécution.</p></div>
   </div>
 </div>'''))
 

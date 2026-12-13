@@ -3,10 +3,10 @@
     "fraud": {
       "champion": {
         "name": "fraud",
-        "version": "20261213.1618-bdd974",
+        "version": "20261213.1650-a65894",
         "artifact": "fraud.pkl",
-        "sha256_12": "bdd9742aed4c",
-        "trained_at": "2026-12-13T16:18:27+00:00",
+        "sha256_12": "a65894788a9b",
+        "trained_at": "2026-12-13T16:50:42+00:00",
         "features": [
           "amount",
           "log_amount",
@@ -29,13 +29,13 @@
           "amount_ratio_90d",
           "category"
         ],
-        "threshold": 0.008322234757025383,
+        "threshold": 0.01226380672085762,
         "headline": "PR-AUC 0.777",
         "metrics": {
-          "roc_auc": 0.9941,
-          "gini": 0.9882,
-          "pr_auc": 0.7768,
-          "ks": 0.9409,
+          "roc_auc": 0.9944,
+          "gini": 0.9888,
+          "pr_auc": 0.7773,
+          "ks": 0.9449,
           "n": 208163,
           "positives": 196,
           "base_rate": 0.00094
@@ -56,6 +56,11 @@
         ]
       },
       "history": [
+        {
+          "version": "20261213.1618-bdd974",
+          "trained_at": "2026-12-13T16:18:27+00:00",
+          "headline": "PR-AUC 0.777"
+        },
         {
           "version": "20261213.1611-9a8921",
           "trained_at": "2026-12-13T16:11:58+00:00",
@@ -86,10 +91,10 @@
     "credit": {
       "champion": {
         "name": "credit",
-        "version": "20261213.1618-3eac94",
+        "version": "20261213.1650-4b7843",
         "artifact": "credit.pkl",
-        "sha256_12": "3eac94ceabaf",
-        "trained_at": "2026-12-13T16:18:28+00:00",
+        "sha256_12": "4b7843253944",
+        "trained_at": "2026-12-13T16:50:43+00:00",
         "features": [
           "debt_to_income",
           "age_at_origination",
@@ -117,9 +122,19 @@
           "base_rate": 0.06304,
           "brier": 0.0583
         },
-        "cv_auc": 0.717
+        "cv_auc": 0.7192
       },
       "history": [
+        {
+          "version": "20261213.1641-3eac94",
+          "trained_at": "2026-12-13T16:41:53+00:00",
+          "headline": "AUC hors période 0.724"
+        },
+        {
+          "version": "20261213.1618-3eac94",
+          "trained_at": "2026-12-13T16:18:28+00:00",
+          "headline": "AUC hors période 0.724"
+        },
         {
           "version": "20261213.1612-1b601e",
           "trained_at": "2026-12-13T16:12:00+00:00",
@@ -150,10 +165,10 @@
     "churn": {
       "champion": {
         "name": "churn",
-        "version": "20261213.1618-34d17a",
+        "version": "20261213.1650-c707e1",
         "artifact": "churn.pkl",
-        "sha256_12": "34d17ad59f4c",
-        "trained_at": "2026-12-13T16:18:39+00:00",
+        "sha256_12": "c707e1eabbf2",
+        "trained_at": "2026-12-13T16:50:55+00:00",
         "features": [
           "n_tx_1m",
           "n_tx_3m",
@@ -178,18 +193,23 @@
           "segment",
           "acquisition_channel"
         ],
-        "headline": "AUC 0.866",
+        "headline": "AUC 0.859",
         "metrics": {
-          "roc_auc": 0.8657,
-          "gini": 0.7314,
-          "pr_auc": 0.4475,
-          "ks": 0.5896,
+          "roc_auc": 0.8594,
+          "gini": 0.7188,
+          "pr_auc": 0.4427,
+          "ks": 0.5709,
           "n": 21518,
           "positives": 543,
           "base_rate": 0.02523
         }
       },
       "history": [
+        {
+          "version": "20261213.1618-34d17a",
+          "trained_at": "2026-12-13T16:18:39+00:00",
+          "headline": "AUC 0.866"
+        },
         {
           "version": "20261213.1612-8b02dc",
           "trained_at": "2026-12-13T16:12:43+00:00",
@@ -220,10 +240,10 @@
     "segments": {
       "champion": {
         "name": "segments",
-        "version": "20261213.1618-989fcc",
+        "version": "20261213.1650-cb6e5a",
         "artifact": "segments.pkl",
-        "sha256_12": "989fccd4d020",
-        "trained_at": "2026-12-13T16:18:41+00:00",
+        "sha256_12": "cb6e5a618469",
+        "trained_at": "2026-12-13T16:50:57+00:00",
         "features": [
           "age",
           "tenure_months",
@@ -240,6 +260,11 @@
         "headline": "k=4, silhouette 0.15"
       },
       "history": [
+        {
+          "version": "20261213.1618-989fcc",
+          "trained_at": "2026-12-13T16:18:41+00:00",
+          "headline": "k=4, silhouette 0.15"
+        },
         {
           "version": "20261213.1612-aa023d",
           "trained_at": "2026-12-13T16:12:10+00:00",

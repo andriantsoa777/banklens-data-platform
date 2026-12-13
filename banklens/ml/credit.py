@@ -110,8 +110,15 @@ class Scorecard(BaseEstimator, ClassifierMixin):
         for coef, col in zip(self.lr_.coef_[0], self.selected_, strict=False):
             for b, w in sorted(self.woe_[col].items(), key=lambda kv: (len(kv[0]), kv[0])):
                 pts = factor * (coef * w + self.lr_.intercept_[0] / k) + offset / k
-                rows.append({"variable": col, "label": LABELS.get(col, col), "bin": self.bin_labels_[col].get(b, b),
-                             "woe": round(float(w), 3), "points": int(round(pts)), "iv": round(self.iv_[col], 3)})
+                row = {"variable": col, "label": LABELS.get(col, col), "bin": self.bin_labels_[col].get(b, b),
+                       "woe": round(float(w), 3), "points": int(round(pts)), "iv": round(self.iv_[col], 3)}
+                if col in NUM:  # bornes numériques [lo, hi) : permettent de rejouer la grille ailleurs (simulateur web)
+                    e, i = self.edges_[col], int(b)
+                    row["lo"] = None if i == 0 else float(e[i - 1])
+                    row["hi"] = None if i == len(e) else float(e[i])
+                else:
+                    row["value"] = b
+                rows.append(row)
         return rows
 
 

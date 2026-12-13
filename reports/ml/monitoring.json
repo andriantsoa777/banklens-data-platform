@@ -2,7 +2,7 @@
   "model": "fraud",
   "reference": "2025-04-01 → 2026-05-01",
   "current": "2026-11",
-  "score_psi": 0.004,
+  "score_psi": 0.0015,
   "score_status": "stable",
   "features": [
     {

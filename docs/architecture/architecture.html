@@ -77,7 +77,7 @@ p { font-size: 9.6pt; line-height: 1.5; margin: 0 0 7px; color: #2a3346; }
   <h3>Ce que fait BankLens</h3><p>Il récupère ces données, les fiabilise couche par couche, les modélise pour l'analyse, puis entraîne,
   sert et surveille des modèles qui répondent à trois questions métier : <b>qui fraude ?</b> <b>qui ne remboursera pas ?</b> <b>qui va partir ?</b></p></div>
   <div class="card"><h3>Résultats</h3>
-  <table class="tbl "><tbody><tr><td>Fraude carte</td><td>91 % des fraudes détectées, 6,2 alertes / jour</td></tr><tr><td>…contre la règle métier</td><td>37 % détectées, 17 alertes / jour</td></tr><tr><td>Économie sur 3 mois de test</td><td>34 k€ vs règle</td></tr><tr><td>Score de crédit</td><td>AUC 0,72 hors période ; défaut 0,0 % en A, 16,2 % en E</td></tr><tr><td>Attrition</td><td>top 10 % = 64 % des départs (lift ×6,5)</td></tr><tr><td>Campagne optimale</td><td>top 3 % → +2 888 € net</td></tr><tr><td>Qualité</td><td>43 tests réussis, 1 avertissement, 0 échec</td></tr><tr><td>Exécution</td><td>< 3 min de bout en bout, 11 tâches ; incrémental ≈ 1,1 min</td></tr></tbody></table></div>
+  <table class="tbl "><tbody><tr><td>Fraude carte</td><td>89 % des fraudes détectées, 4,9 alertes / jour</td></tr><tr><td>…contre la règle métier</td><td>37 % détectées, 17 alertes / jour</td></tr><tr><td>Économie sur 3 mois de test</td><td>34 k€ vs règle</td></tr><tr><td>Score de crédit</td><td>AUC 0,72 hors période ; défaut 0,0 % en A, 16,2 % en E</td></tr><tr><td>Attrition</td><td>top 10 % = 65 % des départs (lift ×6,5)</td></tr><tr><td>Campagne optimale</td><td>top 3 % → +2 668 € net</td></tr><tr><td>Qualité</td><td>43 tests réussis, 1 avertissement, 0 échec</td></tr><tr><td>Exécution</td><td>< 3 min de bout en bout, 11 tâches ; incrémental ≈ 1,1 min</td></tr></tbody></table></div>
   <div class="card"><h3>Pile technique</h3>
   <table class="tbl "><tbody><tr><td>Langage</td><td>Python 3.12–3.13, SQL</td></tr><tr><td>Entrepôt</td><td>DuckDB (colonnes, local)</td></tr><tr><td>Transformation</td><td>dbt-core + dbt-duckdb</td></tr><tr><td>Ingestion</td><td>Python, contrats YAML, SHA-256</td></tr><tr><td>Data science</td><td>scikit-learn (boosting, logistique, K-means)</td></tr><tr><td>Service</td><td>FastAPI · uvicorn</td></tr><tr><td>Restitution</td><td>HTML/JS + ECharts, GitHub Pages</td></tr><tr><td>Industrialisation</td><td>Makefile, Docker, GitHub Actions, DAG Airflow</td></tr></tbody></table>
   <p class="note">100 % gratuit et local : le même code se transpose au cloud (voir page 11).</p></div>
@@ -142,7 +142,7 @@ Le simulateur produit 5 000 clients, 1 458 528 autorisations carte et 697�
     <div class="card mini"><h4>RGPD par conception</h4><p>Nom, prénom et téléphone ne quittent jamais la couche bronze ; l'e-mail devient une empreinte
     SHA-256 (rapprochements possibles, identité illisible). Un test automatisé vérifie qu'aucune colonne personnelle n'existe en silver, gold ou ml.</p></div>
     <div class="card mini"><h4>Observabilité</h4><p>Journal des exécutions (<span class="mono">ops.pipeline_runs</span>, <span class="mono">ops.task_runs</span>),
-    manifeste d'ingestion, table <span class="mono">ops_data_quality</span>, résultats dbt exportés et affichés dans l'onglet « Plateforme ».</p></div>
+    manifeste d'ingestion, table <span class="mono">ops_data_quality</span>, résultats dbt exportés avec chaque exécution.</p></div>
   </div>
 </div>
   <footer class="pf"><span>github.com/andriantsoa777/banklens-data-platform</span><span>05</span></footer>
@@ -180,7 +180,7 @@ Le simulateur produit 5 000 clients, 1 458 528 autorisations carte et 697�
   </div>
   <div>
     <table class="tbl "><tbody><tr><td>Modèle</td><td>Gradient boosting (HistGradientBoosting)</td></tr><tr><td>Taux de fraude</td><td>0,090 %</td></tr><tr><td>PR-AUC · ROC-AUC (test)</td><td>0,777 · 0,994</td></tr></tbody></table>
-    <table class="tbl cmp"><thead><tr><th></th><th>Modèle</th><th>Règle métier</th></tr></thead><tbody><tr><td>Fraudes détectées</td><td>91 %</td><td>37 %</td></tr><tr><td>Montant fraudé détecté</td><td>92 %</td><td>48 %</td></tr><tr><td>Précision des alertes</td><td>31,4 %</td><td>4,5 %</td></tr><tr><td>Alertes par jour</td><td>6,2</td><td>17</td></tr><tr><td>Coût total sur 3 mois</td><td>8 245 €</td><td>42 k€</td></tr></tbody></table>
+    <table class="tbl cmp"><thead><tr><th></th><th>Modèle</th><th>Règle métier</th></tr></thead><tbody><tr><td>Fraudes détectées</td><td>89 %</td><td>37 %</td></tr><tr><td>Montant fraudé détecté</td><td>90 %</td><td>48 %</td></tr><tr><td>Précision des alertes</td><td>39,1 %</td><td>4,5 %</td></tr><tr><td>Alertes par jour</td><td>4,9</td><td>17</td></tr><tr><td>Coût total sur 3 mois</td><td>8 561 €</td><td>42 k€</td></tr></tbody></table>
     <p class="note">Signaux les plus utiles (perte de PR-AUC quand on les brouille) : category, is_ecom, amount_prev_24h, amount, n_foreign_prev_24h.</p>
   </div>
 </div>
@@ -192,12 +192,12 @@ Le simulateur produit 5 000 clients, 1 458 528 autorisations carte et 697�
 <div class="cols3">
   <div class="card"><h3>Score de crédit</h3><p>Grille de score <b>WoE + régression logistique</b>, convertie en points (600 points = 30 bons payeurs pour 1 défaut,
   +40 points = risque divisé par 2). Variables observables <i>au moment de la demande</i> : profil à la date d'octroi (SCD2) et comportement bancaire des 90 jours précédents.</p>
-  <table class="tbl "><tbody><tr><td>AUC hors période</td><td>0,724</td></tr><tr><td>Validation croisée 5×3</td><td>0,717 ± 0,065</td></tr><tr><td>Challenger boosting</td><td>0,719</td></tr><tr><td>Ancienne note interne</td><td>0,523</td></tr><tr><td>Défaut par classe</td><td>A 0,0 % · B 0,0 % · C 3,8 % · D 2,9 % · E 16,2 %</td></tr></tbody></table>
+  <table class="tbl "><tbody><tr><td>AUC hors période</td><td>0,724</td></tr><tr><td>Validation croisée 5×3</td><td>0,719 ± 0,041</td></tr><tr><td>Challenger boosting</td><td>0,719</td></tr><tr><td>Ancienne note interne</td><td>0,523</td></tr><tr><td>Défaut par classe</td><td>A 0,0 % · B 0,0 % · C 3,8 % · D 2,9 % · E 16,2 %</td></tr></tbody></table>
   <p class="note">Variables les plus discriminantes : solde moyen 90 j, solde minimum 90 j, jours à découvert 90 j. Le boosting ne fait pas mieux : la grille, explicable au client et au régulateur, est retenue.</p></div>
   <div class="card"><h3>Attrition à 90 jours</h3><p>Photos mensuelles des clients actifs, cible « clôture de tous les comptes dans 90 jours », test sur les photos récentes.</p>
-  <table class="tbl "><tbody><tr><td>AUC (test)</td><td>0,866</td></tr><tr><td>Départs captés, top 10 %</td><td>64 %</td></tr><tr><td>Lift top 10 %</td><td>×6,5</td></tr></tbody></table>
+  <table class="tbl "><tbody><tr><td>AUC (test)</td><td>0,859</td></tr><tr><td>Départs captés, top 10 %</td><td>65 %</td></tr><tr><td>Lift top 10 %</td><td>×6,5</td></tr></tbody></table>
   <p><b>Décision :</b> la profondeur de ciblage est optimisée par le gain net (valeur client sur 3 ans, 30 % de rétention, 15 € par contact) :
-  contacter le <b>top 3 %</b> (132 clients) rapporte <b>+2 888 €</b> ; au-delà, chaque contact coûte plus qu'il ne rapporte.</p></div>
+  contacter le <b>top 3 %</b> (132 clients) rapporte <b>+2 668 €</b> ; au-delà, chaque contact coûte plus qu'il ne rapporte.</p></div>
   <div class="card"><h3>Segmentation</h3><p>K-means sur 11 variables de comportement (revenus, dépenses, épargne, e-commerce, ancienneté…), k choisi par
   silhouette entre 4 et 6, valeurs manquantes remplacées par la médiane.</p>
   <p><b>4 personas :</b> Fragiles (37 %), Peu engagés (32 %), Patrimoniaux (16 %), Digitaux actifs (15 %).</p>
@@ -210,11 +210,11 @@ Le simulateur produit 5 000 clients, 1 458 528 autorisations carte et 697�
   
 <div class="cols2">
   <div>
-    <table class="tbl reg"><thead><tr><th>Modèle</th><th>Version champion</th><th>Empreinte</th><th>Métrique</th></tr></thead><tbody><tr><td><b>fraud</b></td><td>20261213.1618-bdd974</td><td>bdd9742aed4c</td><td>PR-AUC 0,777</td></tr><tr><td><b>credit</b></td><td>20261213.1618-3eac94</td><td>3eac94ceabaf</td><td>AUC hors période 0,724</td></tr><tr><td><b>churn</b></td><td>20261213.1618-34d17a</td><td>34d17ad59f4c</td><td>AUC 0,866</td></tr><tr><td><b>segments</b></td><td>20261213.1618-989fcc</td><td>989fccd4d020</td><td>k=4, silhouette 0,15</td></tr></tbody></table>
+    <table class="tbl reg"><thead><tr><th>Modèle</th><th>Version champion</th><th>Empreinte</th><th>Métrique</th></tr></thead><tbody><tr><td><b>fraud</b></td><td>20261213.1650-a65894</td><td>a65894788a9b</td><td>PR-AUC 0,777</td></tr><tr><td><b>credit</b></td><td>20261213.1650-4b7843</td><td>4b7843253944</td><td>AUC hors période 0,724</td></tr><tr><td><b>churn</b></td><td>20261213.1650-c707e1</td><td>c707e1eabbf2</td><td>AUC 0,859</td></tr><tr><td><b>segments</b></td><td>20261213.1650-cb6e5a</td><td>cb6e5a618469</td><td>k=4, silhouette 0,15</td></tr></tbody></table>
     <div class="card mini"><h4>Registre</h4><p>Chaque entraînement produit un artefact versionné (horodatage + SHA-256), ses métriques, ses variables
     et son seuil ; la version précédente est historisée. L'API charge toujours le champion.</p></div>
     <div class="card mini"><h4>Surveillance (PSI)</h4><p>Distribution de chaque variable et du score : période d'entraînement contre dernier mois.
-    PSI du score = 0,004 (stable). La part e-commerce progresse ; le modèle l'absorbe. Seuil de réentraînement : 0,25.</p></div>
+    PSI du score = 0,002 (stable). La part e-commerce progresse ; le modèle l'absorbe. Seuil de réentraînement : 0,25.</p></div>
   </div>
   <div>
     <div class="code">POST /score/fraud   → probabilité, décision, signaux explicatifs
@@ -257,12 +257,12 @@ GET  /health</div>
   une architecture médaillon : 39 modèles, 44 tests, historique client en SCD2 et faits incrémentaux.</p>
   <p><b>Côté analyse</b>, les marts donnent à la direction le PNB, les dépôts, l'attrition, les cohortes, le RFM et les millésimes de crédit,
   tous recalculés et testés à chaque exécution.</p>
-  <p><b>Côté data science</b>, quatre modèles : la fraude détecte 91 % des fraudes avec trois fois moins d'alertes que la règle actuelle ;
+  <p><b>Côté data science</b>, quatre modèles : la fraude détecte 89 % des fraudes avec trois fois moins d'alertes que la règle actuelle ;
   la grille de score de crédit atteint une AUC de 0,72 hors période et reste explicable ; le modèle d'attrition, combiné à un calcul
   de rentabilité, dit combien de clients appeler ; et une segmentation en 4 personas.</p>
   <p>Tout est orchestré, testé en CI, servi par une API et surveillé par PSI. Le code se transpose tel quel au cloud. »</p></div>
   <div>
-  <table class="tbl qa"><thead><tr><th>Question</th><th>Réponse courte</th></tr></thead><tbody><tr><td>Pourquoi des données simulées ?</td><td>Le secret bancaire l'impose. J'ai simulé les défauts réels (doublons, retards, formats) pour prouver que le pipeline les traite ; seul l'Euribor est réel.</td></tr><tr><td>Comment évitez-vous la fuite de données ?</td><td>Fenêtres SQL arrêtées avant l'événement, découpage temporel, étiquettes de fraude mûres, variables crédit prises à la date d'octroi grâce au SCD2.</td></tr><tr><td>Pourquoi pas l'AUC du boosting pour le crédit ?</td><td>Il ne fait pas mieux (0,719) et la grille est explicable au client et au régulateur.</td></tr><tr><td>Que se passe-t-il si un fichier est faux ?</td><td>Quarantaine avec la cause, les autres sources passent ; un test dbt bloquant arrête la chaîne avant les modèles.</td></tr><tr><td>Et si le volume est multiplié par 100 ?</td><td>Même SQL dbt sur un entrepôt cloud, flux carte en streaming, Airflow pour l'ordonnancement (page 11).</td></tr><tr><td>Comment savez-vous qu'un modèle dérive ?</td><td>PSI par variable et sur le score chaque mois ; aujourd'hui 0,004, réentraînement au-delà de 0,25.</td></tr></tbody></table>
+  <table class="tbl qa"><thead><tr><th>Question</th><th>Réponse courte</th></tr></thead><tbody><tr><td>Pourquoi des données simulées ?</td><td>Le secret bancaire l'impose. J'ai simulé les défauts réels (doublons, retards, formats) pour prouver que le pipeline les traite ; seul l'Euribor est réel.</td></tr><tr><td>Comment évitez-vous la fuite de données ?</td><td>Fenêtres SQL arrêtées avant l'événement, découpage temporel, étiquettes de fraude mûres, variables crédit prises à la date d'octroi grâce au SCD2.</td></tr><tr><td>Pourquoi pas l'AUC du boosting pour le crédit ?</td><td>Il ne fait pas mieux (0,719) et la grille est explicable au client et au régulateur.</td></tr><tr><td>Que se passe-t-il si un fichier est faux ?</td><td>Quarantaine avec la cause, les autres sources passent ; un test dbt bloquant arrête la chaîne avant les modèles.</td></tr><tr><td>Et si le volume est multiplié par 100 ?</td><td>Même SQL dbt sur un entrepôt cloud, flux carte en streaming, Airflow pour l'ordonnancement (page 11).</td></tr><tr><td>Comment savez-vous qu'un modèle dérive ?</td><td>PSI par variable et sur le score chaque mois ; aujourd'hui 0,002, réentraînement au-delà de 0,25.</td></tr></tbody></table>
   </div>
 </div>
   <footer class="pf"><span>github.com/andriantsoa777/banklens-data-platform</span><span>12</span></footer>

@@ -32,8 +32,8 @@
     "positives": 22,
     "base_rate": 0.06304
   },
-  "cv_auc_mean": 0.717,
-  "cv_auc_std": 0.0651,
+  "cv_auc_mean": 0.7192,
+  "cv_auc_std": 0.0406,
   "information_value": [
     {
       "variable": "avg_balance_90d",
@@ -151,7 +151,9 @@
       "bin": "< 0,06",
       "woe": 0.187,
       "points": 42,
-      "iv": 0.053
+      "iv": 0.053,
+      "lo": null,
+      "hi": 0.06406
     },
     {
       "variable": "debt_to_income",
@@ -159,7 +161,9 @@
       "bin": "0,06 – 0,11",
       "woe": 0.187,
       "points": 42,
-      "iv": 0.053
+      "iv": 0.053,
+      "lo": 0.06406,
+      "hi": 0.10922
     },
     {
       "variable": "debt_to_income",
@@ -167,7 +171,9 @@
       "bin": "0,11 – 0,17",
       "woe": 0.116,
       "points": 42,
-      "iv": 0.053
+      "iv": 0.053,
+      "lo": 0.10922,
+      "hi": 0.17074
     },
     {
       "variable": "debt_to_income",
@@ -175,7 +181,9 @@
       "bin": "0,17 – 0,21",
       "woe": -0.136,
       "points": 39,
-      "iv": 0.053
+      "iv": 0.053,
+      "lo": 0.17074,
+      "hi": 0.213
     },
     {
       "variable": "debt_to_income",
@@ -183,7 +191,9 @@
       "bin": "≥ 0,21",
       "woe": -0.377,
       "points": 36,
-      "iv": 0.053
+      "iv": 0.053,
+      "lo": 0.213,
+      "hi": null
     },
     {
       "variable": "age_at_origination",
@@ -191,7 +201,9 @@
       "bin": "< 35",
       "woe": 0.144,
       "points": 46,
-      "iv": 0.168
+      "iv": 0.168,
+      "lo": null,
+      "hi": 35.0
     },
     {
       "variable": "age_at_origination",
@@ -199,7 +211,9 @@
       "bin": "35 – 43",
       "woe": -0.364,
       "points": 24,
-      "iv": 0.168
+      "iv": 0.168,
+      "lo": 35.0,
+      "hi": 43.0
     },
     {
       "variable": "age_at_origination",
@@ -207,7 +221,9 @@
       "bin": "43 – 50",
       "woe": -0.248,
       "points": 29,
-      "iv": 0.168
+      "iv": 0.168,
+      "lo": 43.0,
+      "hi": 50.0
     },
     {
       "variable": "age_at_origination",
@@ -215,7 +231,9 @@
       "bin": "50 – 57",
       "woe": -0.186,
       "points": 32,
-      "iv": 0.168
+      "iv": 0.168,
+      "lo": 50.0,
+      "hi": 57.0
     },
     {
       "variable": "age_at_origination",
@@ -223,7 +241,9 @@
       "bin": "≥ 57",
       "woe": 0.847,
       "points": 77,
-      "iv": 0.168
+      "iv": 0.168,
+      "lo": 57.0,
+      "hi": null
     },
     {
       "variable": "tenure_months",
@@ -231,7 +251,9 @@
       "bin": "< 28",
       "woe": 0.802,
       "points": 83,
-      "iv": 0.143
+      "iv": 0.143,
+      "lo": null,
+      "hi": 28.0
     },
     {
       "variable": "tenure_months",
@@ -239,7 +261,9 @@
       "bin": "28 – 61",
       "woe": -0.361,
       "points": 21,
-      "iv": 0.143
+      "iv": 0.143,
+      "lo": 28.0,
+      "hi": 61.0
     },
     {
       "variable": "tenure_months",
@@ -247,7 +271,9 @@
       "bin": "61 – 96",
       "woe": -0.283,
       "points": 25,
-      "iv": 0.143
+      "iv": 0.143,
+      "lo": 61.0,
+      "hi": 96.0
     },
     {
       "variable": "tenure_months",
@@ -255,7 +281,9 @@
       "bin": "96 – 130",
       "woe": 0.174,
       "points": 49,
-      "iv": 0.143
+      "iv": 0.143,
+      "lo": 96.0,
+      "hi": 130.0
     },
     {
       "variable": "tenure_months",
@@ -263,7 +291,9 @@
       "bin": "≥ 130",
       "woe": -0.057,
       "points": 37,
-      "iv": 0.143
+      "iv": 0.143,
+      "lo": 130.0,
+      "hi": null
     },
     {
       "variable": "avg_balance_90d",
@@ -271,7 +301,9 @@
       "bin": "< 1 059",
       "woe": -1.073,
       "points": 7,
-      "iv": 0.616
+      "iv": 0.616,
+      "lo": null,
+      "hi": 1058.7284222222222
     },
     {
       "variable": "avg_balance_90d",
@@ -279,7 +311,9 @@
       "bin": "1 059 – 2 087",
       "woe": -0.014,
       "points": 40,
-      "iv": 0.616
+      "iv": 0.616,
+      "lo": 1058.7284222222222,
+      "hi": 2086.839355555556
     },
     {
       "variable": "avg_balance_90d",
@@ -287,7 +321,9 @@
       "bin": "2 087 – 3 197",
       "woe": 0.432,
       "points": 54,
-      "iv": 0.616
+      "iv": 0.616,
+      "lo": 2086.839355555556,
+      "hi": 3197.0699777777777
     },
     {
       "variable": "avg_balance_90d",
@@ -295,7 +331,9 @@
       "bin": "3 197 – 5 025",
       "woe": 1.023,
       "points": 72,
-      "iv": 0.616
+      "iv": 0.616,
+      "lo": 3197.0699777777777,
+      "hi": 5024.732777777778
     },
     {
       "variable": "avg_balance_90d",
@@ -303,7 +341,9 @@
       "bin": "≥ 5 025",
       "woe": 0.747,
       "points": 64,
-      "iv": 0.616
+      "iv": 0.616,
+      "lo": 5024.732777777778,
+      "hi": null
     },
     {
       "variable": "min_balance_90d",
@@ -311,7 +351,9 @@
       "bin": "< -657",
       "woe": -1.017,
       "points": 2,
-      "iv": 0.59
+      "iv": 0.59,
+      "lo": null,
+      "hi": -657.366
     },
     {
       "variable": "min_balance_90d",
@@ -319,7 +361,9 @@
       "bin": "-657 – 257",
       "woe": -0.131,
       "points": 35,
-      "iv": 0.59
+      "iv": 0.59,
+      "lo": -657.366,
+      "hi": 257.262
     },
     {
       "variable": "min_balance_90d",
@@ -327,7 +371,9 @@
       "bin": "257 – 1 182",
       "woe": 0.344,
       "points": 53,
-      "iv": 0.59
+      "iv": 0.59,
+      "lo": 257.262,
+      "hi": 1181.8000000000002
     },
     {
       "variable": "min_balance_90d",
@@ -335,7 +381,9 @@
       "bin": "1 182 – 2 562",
       "woe": 0.876,
       "points": 73,
-      "iv": 0.59
+      "iv": 0.59,
+      "lo": 1181.8000000000002,
+      "hi": 2562.414
     },
     {
       "variable": "min_balance_90d",
@@ -343,7 +391,9 @@
       "bin": "≥ 2 562",
       "woe": 1.023,
       "points": 78,
-      "iv": 0.59
+      "iv": 0.59,
+      "lo": 2562.414,
+      "hi": null
     },
     {
       "variable": "days_negative_90d",
@@ -351,7 +401,9 @@
       "bin": "0 – 11,20",
       "woe": 0.44,
       "points": 40,
-      "iv": 0.428
+      "iv": 0.428,
+      "lo": 0.0,
+      "hi": 11.200000000000045
     },
     {
       "variable": "days_negative_90d",
@@ -359,7 +411,9 @@
       "bin": "≥ 11,20",
       "woe": -0.989,
       "points": 41,
-      "iv": 0.428
+      "iv": 0.428,
+      "lo": 11.200000000000045,
+      "hi": null
     },
     {
       "variable": "savings_at_origination",
@@ -367,7 +421,9 @@
       "bin": "0 – 751",
       "woe": 0.131,
       "points": 44,
-      "iv": 0.049
+      "iv": 0.049,
+      "lo": 0.0,
+      "hi": 751.1700000000008
     },
     {
       "variable": "savings_at_origination",
@@ -375,7 +431,9 @@
       "bin": "751 – 7 140",
       "woe": 0.187,
       "points": 46,
-      "iv": 0.049
+      "iv": 0.049,
+      "lo": 751.1700000000008,
+      "hi": 7139.816000000006
     },
     {
       "variable": "savings_at_origination",
@@ -383,7 +441,9 @@
       "bin": "7 140 – 19 935",
       "woe": -0.382,
       "points": 29,
-      "iv": 0.049
+      "iv": 0.049,
+      "lo": 7139.816000000006,
+      "hi": 19934.568000000003
     },
     {
       "variable": "savings_at_origination",
@@ -391,7 +451,9 @@
       "bin": "≥ 19 935",
       "woe": -0.074,
       "points": 38,
-      "iv": 0.049
+      "iv": 0.049,
+      "lo": 19934.568000000003,
+      "hi": null
     },
     {
       "variable": "income_cv_90d",
@@ -399,7 +461,9 @@
       "bin": "< 0,01",
       "woe": 0.116,
       "points": 44,
-      "iv": 0.035
+      "iv": 0.035,
+      "lo": null,
+      "hi": 0.010451171394121682
     },
     {
       "variable": "income_cv_90d",
@@ -407,7 +471,9 @@
       "bin": "0,01 – 0,02",
       "woe": -0.238,
       "points": 32,
-      "iv": 0.035
+      "iv": 0.035,
+      "lo": 0.010451171394121682,
+      "hi": 0.016856490512385594
     },
     {
       "variable": "income_cv_90d",
@@ -415,7 +481,9 @@
       "bin": "0,02 – 0,02",
       "woe": 0.263,
       "points": 50,
-      "iv": 0.035
+      "iv": 0.035,
+      "lo": 0.016856490512385594,
+      "hi": 0.023606170651812697
     },
     {
       "variable": "income_cv_90d",
@@ -423,7 +491,9 @@
       "bin": "0,02 – 0,04",
       "woe": -0.186,
       "points": 34,
-      "iv": 0.035
+      "iv": 0.035,
+      "lo": 0.023606170651812697,
+      "hi": 0.03794112198994217
     },
     {
       "variable": "income_cv_90d",
@@ -431,7 +501,9 @@
       "bin": "≥ 0,04",
       "woe": -0.014,
       "points": 40,
-      "iv": 0.035
+      "iv": 0.035,
+      "lo": 0.03794112198994217,
+      "hi": null
     },
     {
       "variable": "card_spend_to_income",
@@ -439,7 +511,9 @@
       "bin": "< 0,24",
       "woe": 0.432,
       "points": 59,
-      "iv": 0.067
+      "iv": 0.067,
+      "lo": null,
+      "hi": 0.23999496040868454
     },
     {
       "variable": "card_spend_to_income",
@@ -447,7 +521,9 @@
       "bin": "0,24 – 0,30",
       "woe": -0.074,
       "points": 37,
-      "iv": 0.067
+      "iv": 0.067,
+      "lo": 0.23999496040868454,
+      "hi": 0.3012963904338154
     },
     {
       "variable": "card_spend_to_income",
@@ -455,7 +531,9 @@
       "bin": "0,30 – 0,37",
       "woe": -0.382,
       "points": 24,
-      "iv": 0.067
+      "iv": 0.067,
+      "lo": 0.3012963904338154,
+      "hi": 0.3685305548683116
     },
     {
       "variable": "card_spend_to_income",
@@ -463,7 +541,9 @@
       "bin": "0,37 – 0,46",
       "woe": -0.014,
       "points": 40,
-      "iv": 0.067
+      "iv": 0.067,
+      "lo": 0.3685305548683116,
+      "hi": 0.46344873381092855
     },
     {
       "variable": "card_spend_to_income",
@@ -471,7 +551,9 @@
       "bin": "≥ 0,46",
       "woe": 0.049,
       "points": 42,
-      "iv": 0.067
+      "iv": 0.067,
+      "lo": 0.46344873381092855,
+      "hi": null
     },
     {
       "variable": "term_months",
@@ -479,7 +561,9 @@
       "bin": "< 36",
       "woe": -0.442,
       "points": 23,
-      "iv": 0.098
+      "iv": 0.098,
+      "lo": null,
+      "hi": 36.0
     },
     {
       "variable": "term_months",
@@ -487,7 +571,9 @@
       "bin": "36 – 48",
       "woe": -0.01,
       "points": 40,
-      "iv": 0.098
+      "iv": 0.098,
+      "lo": 36.0,
+      "hi": 48.0
     },
     {
       "variable": "term_months",
@@ -495,7 +581,9 @@
       "bin": "48 – 72",
       "woe": 0.355,
       "points": 54,
-      "iv": 0.098
+      "iv": 0.098,
+      "lo": 48.0,
+      "hi": 72.0
     },
     {
       "variable": "term_months",
@@ -503,7 +591,9 @@
       "bin": "≥ 72",
       "woe": -0.233,
       "points": 31,
-      "iv": 0.098
+      "iv": 0.098,
+      "lo": 72.0,
+      "hi": null
     },
     {
       "variable": "principal",
@@ -511,7 +601,9 @@
       "bin": "< 6 200",
       "woe": -0.52,
       "points": 21,
-      "iv": 0.153
+      "iv": 0.153,
+      "lo": null,
+      "hi": 6200.0
     },
     {
       "variable": "principal",
@@ -519,7 +611,9 @@
       "bin": "6 200 – 10 260",
       "woe": 0.44,
       "points": 57,
-      "iv": 0.153
+      "iv": 0.153,
+      "lo": 6200.0,
+      "hi": 10260.000000000002
     },
     {
       "variable": "principal",
@@ -527,7 +621,9 @@
       "bin": "10 260 – 14 220",
       "woe": 0.527,
       "points": 60,
-      "iv": 0.153
+      "iv": 0.153,
+      "lo": 10260.000000000002,
+      "hi": 14220.000000000004
     },
     {
       "variable": "principal",
@@ -535,7 +631,9 @@
       "bin": "14 220 – 20 520",
       "woe": -0.074,
       "points": 37,
-      "iv": 0.153
+      "iv": 0.153,
+      "lo": 14220.000000000004,
+      "hi": 20520.000000000004
     },
     {
       "variable": "principal",
@@ -543,7 +641,9 @@
       "bin": "≥ 20 520",
       "woe": -0.186,
       "points": 33,
-      "iv": 0.153
+      "iv": 0.153,
+      "lo": 20520.000000000004,
+      "hi": null
     },
     {
       "variable": "product",
@@ -551,7 +651,8 @@
       "bin": "AUTO",
       "woe": 0.274,
       "points": 47,
-      "iv": 0.078
+      "iv": 0.078,
+      "value": "AUTO"
     },
     {
       "variable": "product",
@@ -559,7 +660,8 @@
       "bin": "IMMOBILIER",
       "woe": -0.582,
       "points": 26,
-      "iv": 0.078
+      "iv": 0.078,
+      "value": "IMMOBILIER"
     },
     {
       "variable": "product",
@@ -567,7 +669,8 @@
       "bin": "CONSOMMATION",
       "woe": -0.143,
       "points": 37,
-      "iv": 0.078
+      "iv": 0.078,
+      "value": "CONSOMMATION"
     },
     {
       "variable": "employment",
@@ -575,7 +678,8 @@
       "bin": "CDD",
       "woe": -0.653,
       "points": 20,
-      "iv": 0.192
+      "iv": 0.192,
+      "value": "CDD"
     },
     {
       "variable": "employment",
@@ -583,7 +687,8 @@
       "bin": "CDI",
       "woe": 0.077,
       "points": 42,
-      "iv": 0.192
+      "iv": 0.192,
+      "value": "CDI"
     },
     {
       "variable": "employment",
@@ -591,7 +696,8 @@
       "bin": "RETRAITE",
       "woe": 1.059,
       "points": 72,
-      "iv": 0.192
+      "iv": 0.192,
+      "value": "RETRAITE"
     },
     {
       "variable": "employment",
@@ -599,7 +705,8 @@
       "bin": "INDEPENDANT",
       "woe": 0.058,
       "points": 42,
-      "iv": 0.192
+      "iv": 0.192,
+      "value": "INDEPENDANT"
     },
     {
       "variable": "employment",
@@ -607,7 +714,8 @@
       "bin": "SANS_EMPLOI",
       "woe": -1.821,
       "points": -15,
-      "iv": 0.192
+      "iv": 0.192,
+      "value": "SANS_EMPLOI"
     },
     {
       "variable": "segment",
@@ -615,7 +723,8 @@
       "bin": "PREMIUM",
       "woe": 0.142,
       "points": 42,
-      "iv": 0.039
+      "iv": 0.039,
+      "value": "PREMIUM"
     },
     {
       "variable": "segment",
@@ -623,7 +732,8 @@
       "bin": "PARTICULIER",
       "woe": -0.103,
       "points": 39,
-      "iv": 0.039
+      "iv": 0.039,
+      "value": "PARTICULIER"
     },
     {
       "variable": "segment",
@@ -631,7 +741,8 @@
       "bin": "PROFESSIONNEL",
       "woe": 0.617,
       "points": 50,
-      "iv": 0.039
+      "iv": 0.039,
+      "value": "PROFESSIONNEL"
     }
   ],
   "by_grade": [

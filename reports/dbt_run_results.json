@@ -2,37 +2,31 @@
  {
   "id": "model.banklens.dim_date",
   "status": "success",
-  "time_s": 0.22,
+  "time_s": 0.26,
   "rows": null
  },
  {
   "id": "model.banklens.stg_card_disputes",
   "status": "success",
-  "time_s": 0.22,
+  "time_s": 0.28,
   "rows": null
  },
  {
   "id": "model.banklens.stg_euribor",
   "status": "success",
-  "time_s": 0.05,
-  "rows": null
- },
- {
-  "id": "model.banklens.stg_crm_interactions",
-  "status": "success",
-  "time_s": 0.12,
+  "time_s": 0.1,
   "rows": null
  },
  {
   "id": "model.banklens.stg_accounts",
   "status": "success",
-  "time_s": 0.35,
+  "time_s": 0.45,
   "rows": null
  },
  {
-  "id": "model.banklens.stg_loan_payments",
+  "id": "model.banklens.stg_crm_interactions",
   "status": "success",
-  "time_s": 0.12,
+  "time_s": 0.2,
   "rows": null
  },
  {
@@ -42,21 +36,21 @@
   "rows": null
  },
  {
-  "id": "model.banklens.stg_merchants",
+  "id": "model.banklens.stg_loan_payments",
   "status": "success",
-  "time_s": 0.08,
+  "time_s": 0.21,
   "rows": null
  },
  {
-  "id": "seed.banklens.regions",
+  "id": "model.banklens.stg_merchants",
   "status": "success",
   "time_s": 0.14,
-  "rows": 13
+  "rows": null
  },
  {
   "id": "test.banklens.unique_stg_card_disputes_dispute_id.abd87d76fe",
   "status": "pass",
-  "time_s": 0.14,
+  "time_s": 0.11,
   "rows": null
  },
  {
@@ -66,9 +60,15 @@
   "rows": null
  },
  {
+  "id": "seed.banklens.regions",
+  "status": "success",
+  "time_s": 0.18,
+  "rows": 13
+ },
+ {
   "id": "test.banklens.unique_stg_euribor_month.fae201b025",
   "status": "pass",
-  "time_s": 0.04,
+  "time_s": 0.06,
   "rows": null
  },
  {
@@ -78,81 +78,75 @@
   "rows": null
  },
  {
+  "id": "test.banklens.not_null_stg_loans_loan_id.b77c69982c",
+  "status": "pass",
+  "time_s": 0.02,
+  "rows": null
+ },
+ {
   "id": "test.banklens.unique_stg_accounts_account_id.cdf6252c79",
   "status": "pass",
   "time_s": 0.05,
   "rows": null
  },
  {
-  "id": "model.banklens.stg_card_authorizations_all",
-  "status": "success",
-  "time_s": 0.73,
+  "id": "test.banklens.unique_stg_loans_loan_id.be67636b63",
+  "status": "pass",
+  "time_s": 0.03,
   "rows": null
  },
  {
-  "id": "test.banklens.not_null_stg_loans_loan_id.b77c69982c",
-  "status": "pass",
+  "id": "model.banklens.dim_merchant",
+  "status": "success",
   "time_s": 0.03,
   "rows": null
  },
  {
   "id": "model.banklens.fct_loan_installments",
   "status": "success",
-  "time_s": 0.09,
-  "rows": null
- },
- {
-  "id": "model.banklens.dim_merchant",
-  "status": "success",
-  "time_s": 0.08,
-  "rows": null
- },
- {
-  "id": "test.banklens.unique_stg_loans_loan_id.be67636b63",
-  "status": "pass",
-  "time_s": 0.04,
-  "rows": null
- },
- {
-  "id": "test.banklens.not_null_dim_merchant_merchant_id.e33b9e7cb4",
-  "status": "pass",
-  "time_s": 0.02,
-  "rows": null
- },
- {
-  "id": "test.banklens.unique_dim_merchant_merchant_id.826047a651",
-  "status": "pass",
-  "time_s": 0.03,
+  "time_s": 0.13,
   "rows": null
  },
  {
   "id": "model.banklens.stg_customer_versions_all",
   "status": "success",
-  "time_s": 0.1,
+  "time_s": 0.14,
+  "rows": null
+ },
+ {
+  "id": "test.banklens.not_null_dim_merchant_merchant_id.e33b9e7cb4",
+  "status": "pass",
+  "time_s": 0.08,
+  "rows": null
+ },
+ {
+  "id": "model.banklens.stg_card_authorizations_all",
+  "status": "success",
+  "time_s": 1.14,
+  "rows": null
+ },
+ {
+  "id": "test.banklens.unique_dim_merchant_merchant_id.826047a651",
+  "status": "pass",
+  "time_s": 0.05,
   "rows": null
  },
  {
   "id": "model.banklens.fct_loans",
   "status": "success",
-  "time_s": 0.07,
-  "rows": null
- },
- {
-  "id": "model.banklens.stg_movements",
-  "status": "success",
-  "time_s": 0.56,
+  "time_s": 0.1,
   "rows": null
  },
  {
   "id": "test.banklens.assert_loan_default_consistent",
   "status": "pass",
-  "time_s": 0.02,
+  "time_s": 0.03,
   "rows": null
  },
  {
   "id": "test.banklens.not_null_fct_loans_loan_id.1067693330",
   "status": "pass",
-  "time_s": 0.04,
+  "time_s": 0.03,
   "rows": null
  },
  {
@@ -164,25 +158,7 @@
  {
   "id": "model.banklens.stg_customer_versions",
   "status": "success",
-  "time_s": 0.09,
-  "rows": null
- },
- {
-  "id": "test.banklens.accepted_values_stg_movements_direction__C__D.0ee2f8aca9",
-  "status": "pass",
-  "time_s": 0.04,
-  "rows": null
- },
- {
-  "id": "test.banklens.not_null_stg_movements_movement_id.62d9361f1f",
-  "status": "pass",
-  "time_s": 0.05,
-  "rows": null
- },
- {
-  "id": "test.banklens.unique_stg_movements_movement_id.35393d97c2",
-  "status": "pass",
-  "time_s": 0.05,
+  "time_s": 0.18,
   "rows": null
  },
  {
@@ -198,51 +174,75 @@
   "rows": null
  },
  {
-  "id": "model.banklens.mart_loan_vintage",
-  "status": "success",
-  "time_s": 0.07,
-  "rows": null
- },
- {
   "id": "test.banklens.not_null_stg_customer_versions_region.5a6b26c83b",
-  "status": "pass",
-  "time_s": 0.04,
-  "rows": null
- },
- {
-  "id": "test.banklens.relationships_stg_customer_versions_region__region_name__ref_regions_.d194f26ec0",
   "status": "pass",
   "time_s": 0.03,
   "rows": null
  },
  {
+  "id": "model.banklens.mart_loan_vintage",
+  "status": "success",
+  "time_s": 0.17,
+  "rows": null
+ },
+ {
+  "id": "test.banklens.relationships_stg_customer_versions_region__region_name__ref_regions_.d194f26ec0",
+  "status": "pass",
+  "time_s": 0.05,
+  "rows": null
+ },
+ {
+  "id": "model.banklens.stg_movements",
+  "status": "success",
+  "time_s": 0.92,
+  "rows": null
+ },
+ {
+  "id": "test.banklens.accepted_values_stg_movements_direction__C__D.0ee2f8aca9",
+  "status": "pass",
+  "time_s": 0.03,
+  "rows": null
+ },
+ {
+  "id": "test.banklens.not_null_stg_movements_movement_id.62d9361f1f",
+  "status": "pass",
+  "time_s": 0.05,
+  "rows": null
+ },
+ {
   "id": "model.banklens.dim_account",
   "status": "success",
-  "time_s": 0.05,
+  "time_s": 0.12,
   "rows": null
  },
  {
   "id": "model.banklens.dim_customer_history",
   "status": "success",
+  "time_s": 0.12,
+  "rows": null
+ },
+ {
+  "id": "test.banklens.unique_stg_movements_movement_id.35393d97c2",
+  "status": "pass",
   "time_s": 0.07,
   "rows": null
  },
  {
   "id": "test.banklens.not_null_dim_account_account_id.c88a552464",
   "status": "pass",
-  "time_s": 0.04,
+  "time_s": 0.06,
   "rows": null
  },
  {
   "id": "test.banklens.accepted_values_dim_account_product_type__COURANT__LIVRET_A__PEL__ASSURANCE_VIE.93e5d56090",
   "status": "pass",
-  "time_s": 0.04,
+  "time_s": 0.06,
   "rows": null
  },
  {
   "id": "test.banklens.unique_dim_account_account_id.9ee67db537",
   "status": "pass",
-  "time_s": 0.03,
+  "time_s": 0.04,
   "rows": null
  },
  {
@@ -254,7 +254,7 @@
  {
   "id": "test.banklens.assert_scd2_no_overlap",
   "status": "pass",
-  "time_s": 0.03,
+  "time_s": 0.04,
   "rows": null
  },
  {
@@ -266,7 +266,7 @@
  {
   "id": "model.banklens.dim_customer",
   "status": "success",
-  "time_s": 0.03,
+  "time_s": 0.11,
   "rows": null
  },
  {
@@ -276,73 +276,73 @@
   "rows": null
  },
  {
-  "id": "test.banklens.relationships_fct_loans_customer_id__customer_id__ref_dim_customer_.287ca7046b",
+  "id": "test.banklens.relationships_dim_account_customer_id__customer_id__ref_dim_customer_.281d77cdb3",
   "status": "pass",
-  "time_s": 0.04,
+  "time_s": 0.05,
   "rows": null
  },
  {
-  "id": "test.banklens.relationships_dim_account_customer_id__customer_id__ref_dim_customer_.281d77cdb3",
+  "id": "test.banklens.relationships_fct_loans_customer_id__customer_id__ref_dim_customer_.287ca7046b",
   "status": "pass",
-  "time_s": 0.04,
+  "time_s": 0.05,
   "rows": null
  },
  {
   "id": "test.banklens.unique_dim_customer_customer_id.b42affccd1",
   "status": "pass",
-  "time_s": 0.08,
+  "time_s": 0.02,
   "rows": null
  },
  {
   "id": "model.banklens.fct_crm_interactions",
   "status": "success",
-  "time_s": 0.05,
+  "time_s": 0.06,
   "rows": null
  },
  {
   "id": "model.banklens.stg_card_authorizations",
   "status": "success",
-  "time_s": 1.8,
-  "rows": null
- },
- {
-  "id": "test.banklens.not_null_stg_card_authorizations_event_id.f17af4eaa0",
-  "status": "pass",
-  "time_s": 0.05,
+  "time_s": 1.83,
   "rows": null
  },
  {
   "id": "test.banklens.not_null_stg_card_authorizations_amount.7011a030dd",
   "status": "pass",
-  "time_s": 0.06,
-  "rows": null
- },
- {
-  "id": "test.banklens.accepted_values_stg_card_authorizations_channel__POS__CONTACTLESS__ECOM__ATM.bd5a83662b",
-  "status": "pass",
-  "time_s": 0.06,
+  "time_s": 0.05,
   "rows": null
  },
  {
   "id": "test.banklens.relationships_stg_card_disputes_event_id__event_id__ref_stg_card_authorizations_.254a6212cf",
   "status": "warn",
-  "time_s": 0.06,
+  "time_s": 0.07,
+  "rows": null
+ },
+ {
+  "id": "test.banklens.not_null_stg_card_authorizations_event_id.f17af4eaa0",
+  "status": "pass",
+  "time_s": 0.07,
+  "rows": null
+ },
+ {
+  "id": "test.banklens.accepted_values_stg_card_authorizations_channel__POS__CONTACTLESS__ECOM__ATM.bd5a83662b",
+  "status": "pass",
+  "time_s": 0.07,
   "rows": null
  },
  {
   "id": "test.banklens.unique_stg_card_authorizations_event_id.094b06e8bf",
   "status": "pass",
-  "time_s": 0.04,
+  "time_s": 0.05,
   "rows": null
  },
  {
   "id": "model.banklens.fct_card_transactions",
   "status": "success",
-  "time_s": 0.36,
+  "time_s": 0.08,
   "rows": null
  },
  {
-  "id": "test.banklens.not_null_fct_card_transactions_event_id.809ecf916f",
+  "id": "test.banklens.not_null_fct_card_transactions_customer_id.9eb657cc3a",
   "status": "pass",
   "time_s": 0.04,
   "rows": null
@@ -350,19 +350,19 @@
  {
   "id": "test.banklens.assert_no_future_events",
   "status": "pass",
-  "time_s": 0.04,
+  "time_s": 0.05,
   "rows": null
  },
  {
-  "id": "test.banklens.not_null_fct_card_transactions_customer_id.9eb657cc3a",
+  "id": "test.banklens.not_null_fct_card_transactions_event_id.809ecf916f",
   "status": "pass",
-  "time_s": 0.05,
+  "time_s": 0.07,
   "rows": null
  },
  {
   "id": "test.banklens.relationships_fct_card_transactions_customer_id__customer_id__ref_dim_customer_.e649b644a3",
   "status": "pass",
-  "time_s": 0.05,
+  "time_s": 0.07,
   "rows": null
  },
  {
@@ -374,25 +374,19 @@
  {
   "id": "test.banklens.unique_fct_card_transactions_event_id.5f7bdb20b6",
   "status": "pass",
-  "time_s": 0.05,
-  "rows": null
- },
- {
-  "id": "model.banklens.mart_rfm",
-  "status": "success",
   "time_s": 0.06,
   "rows": null
  },
  {
   "id": "model.banklens.fct_card_fraud_labels",
   "status": "success",
-  "time_s": 0.07,
+  "time_s": 0.11,
   "rows": null
  },
  {
-  "id": "test.banklens.unique_fct_card_fraud_labels_event_id.e5ea3a7c3a",
-  "status": "pass",
-  "time_s": 0.03,
+  "id": "model.banklens.mart_rfm",
+  "status": "success",
+  "time_s": 0.12,
   "rows": null
  },
  {
@@ -402,63 +396,69 @@
   "rows": null
  },
  {
+  "id": "test.banklens.unique_fct_card_fraud_labels_event_id.e5ea3a7c3a",
+  "status": "pass",
+  "time_s": 0.04,
+  "rows": null
+ },
+ {
   "id": "model.banklens.mart_fraud_daily",
   "status": "success",
-  "time_s": 0.1,
+  "time_s": 0.11,
   "rows": null
  },
  {
   "id": "model.banklens.mart_fraud_profile",
   "status": "success",
-  "time_s": 0.2,
+  "time_s": 0.19,
   "rows": null
  },
  {
   "id": "model.banklens.fct_ledger",
   "status": "success",
-  "time_s": 1.04,
+  "time_s": 1.17,
   "rows": null
  },
  {
   "id": "test.banklens.assert_card_ledger_reconciles",
   "status": "pass",
-  "time_s": 0.06,
+  "time_s": 0.03,
   "rows": null
  },
  {
   "id": "model.banklens.ml_fraud_features",
   "status": "success",
-  "time_s": 3.45,
+  "time_s": 1.82,
   "rows": null
  },
  {
   "id": "model.banklens.fct_daily_balance",
   "status": "success",
-  "time_s": 3.69,
+  "time_s": 1.98,
   "rows": null
  },
  {
   "id": "test.banklens.assert_balance_matches_ledger",
   "status": "pass",
-  "time_s": 0.05,
+  "time_s": 0.06,
   "rows": null
  },
  {
   "id": "model.banklens.ops_data_quality",
   "status": "success",
-  "time_s": 0.13,
+  "time_s": 0.18,
   "rows": null
  },
  {
   "id": "model.banklens.ml_credit_features",
   "status": "success",
-  "time_s": 0.41,
+  "time_s": 0.56,
   "rows": null
  },
  {
   "id": "model.banklens.fct_customer_monthly",
   "status": "success",
-  "time_s": 1.47,
+  "time_s": 1.5,
   "rows": null
  },
  {
@@ -470,37 +470,37 @@
  {
   "id": "model.banklens.mart_kpi_monthly",
   "status": "success",
-  "time_s": 0.11,
+  "time_s": 0.29,
   "rows": null
  },
  {
   "id": "model.banklens.mart_customer_360",
   "status": "success",
-  "time_s": 0.21,
+  "time_s": 0.29,
   "rows": null
  },
  {
   "id": "model.banklens.ml_churn_scoring_base",
   "status": "success",
-  "time_s": 0.22,
-  "rows": null
- },
- {
-  "id": "model.banklens.mart_region",
-  "status": "success",
-  "time_s": 0.09,
+  "time_s": 0.3,
   "rows": null
  },
  {
   "id": "model.banklens.ml_churn_features",
   "status": "success",
-  "time_s": 0.3,
+  "time_s": 0.57,
   "rows": null
  },
  {
   "id": "model.banklens.ml_segmentation_features",
   "status": "success",
-  "time_s": 0.09,
+  "time_s": 0.27,
+  "rows": null
+ },
+ {
+  "id": "model.banklens.mart_region",
+  "status": "success",
+  "time_s": 0.27,
   "rows": null
  }
 ]

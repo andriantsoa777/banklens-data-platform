@@ -3,191 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BankLens — plateforme de données bancaires</title>
-<meta name="description" content="BankLens : ingénierie des données, analyse et data science pour une banque de détail, de la source à la décision.">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<title>BankLens · de la donnée bancaire à la décision</title>
+<meta name="description" content="BankLens : plateforme de données bancaires de bout en bout. Data engineering, data analysis et data science sur un même socle.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23070b14'/%3E%3Ccircle cx='18' cy='18' r='9' fill='none' stroke='%235b8cf0' stroke-width='3'/%3E%3Cpath d='M24.5 24.5 31 31' stroke='%2300b894' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#338ced"/><stop offset=".5" stop-color="#5b6cf0"/><stop offset="1" stop-color="#00a888"/></linearGradient></defs>
-        <rect x="1" y="1" width="38" height="38" rx="11" fill="#0d1424" stroke="url(#lg)" stroke-opacity=".6"/>
-        <circle cx="18" cy="18" r="9" fill="none" stroke="url(#lg)" stroke-width="2.6"/>
-        <path d="M24.5 24.5 31 31" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
-        <path d="M13.5 20.5v-3M18 20.5v-6M22.5 20.5v-4" stroke="#e8edf7" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <div><div class="brand-name">BankLens</div><div class="brand-sub">Data platform · banque de détail</div></div>
-    </div>
-    <nav class="nav">
-      <div class="nav-group">
-        <div class="nav-title">Analyse</div>
-        <a href="#overview" data-page="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 13h4v8H3zM10 8h4v13h-4zM17 3h4v18h-4z"/></svg>Vue d'ensemble</a>
-        <a href="#clients" data-page="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg>Clients &amp; attrition</a>
-        <a href="#fraud" data-page="fraud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6.5 15h4"/></svg>Fraude carte</a>
-        <a href="#credit" data-page="credit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg>Risque de crédit</a>
-      </div>
-      <div class="nav-group" style="margin-top:14px">
-        <div class="nav-title">Ingénierie &amp; MLOps</div>
-        <a href="#platform" data-page="platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Plateforme data<span class="pill" id="nav-tests">—</span></a>
-        <a href="#mlops" data-page="mlops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg>Modèles &amp; MLOps</a>
-        <a href="architecture/BankLens_Architecture.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 3H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Architecture (PDF)</a>
-      </div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="BankLens, haut de page">
+      <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cf0"/><stop offset="1" stop-color="#00b894"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="#0b1220"/><circle cx="18" cy="18" r="9" fill="none" stroke="url(#lg)" stroke-width="3"/><path d="M24.5 24.5 31 31" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span>BankLens</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#donnees">Données</a>
+      <a href="#analyse">Analyse</a>
+      <a href="#modeles">Modèles</a>
+      <a href="#simulateur">Simulateur</a>
     </nav>
-    <div class="sidebar-foot">
-      <div class="sim-note"><b>Données simulées.</b> Les systèmes de la banque sont simulés (secret bancaire, RGPD) ; l'Euribor 3 mois provient de l'API de la <b>BCE</b>. <span id="asof"></span></div>
-      <div class="foot-links"><a href="https://github.com/andriantsoa777/banklens-data-platform" target="_blank" rel="noopener">GitHub</a><a href="architecture/BankLens_Architecture.pdf" target="_blank" rel="noopener">Architecture</a></div>
+    <div class="nav-cta">
+      <a class="btn ghost" href="https://github.com/andriantsoa777/banklens-data-platform" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="architecture/BankLens_Architecture.pdf" target="_blank" rel="noopener">Architecture (PDF)</a>
     </div>
-  </aside>
+  </div>
+</header>
 
-  <main class="main">
-    <header class="topbar">
-      <div>
-        <div class="page-kicker" id="kicker">Banque de détail · tableau de bord</div>
-        <h1 class="page-title" id="title">Vue d'ensemble</h1>
-      </div>
-      <div class="topbar-right">
-        <span class="chip" id="run-chip"><span class="dot"></span><span>Pipeline</span></span>
-        <button class="chip search-btn" id="open-search" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          Client 360° : rechercher un client<kbd>⌘K</kbd>
-        </button>
-      </div>
-    </header>
+<main>
+  <!-- ============================================================ HÉROS -->
+  <section class="hero" id="top">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">Plateforme de données bancaires</p>
+      <h1 class="reveal">De la donnée brute<br><em>à la décision.</em></h1>
+      <p class="lead reveal">Les systèmes d'une banque de détail, collectés, fiabilisés, analysés, puis transformés en décisions par quatre modèles en production.</p>
 
-    <!-- ===================== VUE D'ENSEMBLE ===================== -->
-    <section class="page" id="page-overview">
-      <div class="hero">
-        <h2>De la donnée brute d'une banque à la décision, sur une seule plateforme.</h2>
-        <p id="hero-sub">Cinq systèmes sources, une architecture médaillon testée, des indicateurs de direction et quatre modèles en production, rejoués de bout en bout par un seul orchestrateur.</p>
-        <div class="pillars">
-          <div class="pillar"><div class="pillar-h"><i style="background:var(--s1)"></i>Data Engineering</div><ul id="p-de"></ul></div>
-          <div class="pillar"><div class="pillar-h"><i style="background:var(--s4)"></i>Data Analysis</div><ul id="p-da"></ul></div>
-          <div class="pillar"><div class="pillar-h"><i style="background:var(--s7)"></i>Data Science</div><ul id="p-ds"></ul></div>
+      <div class="flow reveal" id="flow" aria-label="Le parcours de la donnée"></div>
+
+      <div class="hero-stats reveal" id="hero-stats"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 01 DATA ENGINEERING -->
+  <section class="sec" id="donnees">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">01</span>
+        <div>
+          <p class="kicker">Data engineering</p>
+          <h2>Des données <em>fiables</em>, sans intervention.</h2>
+          <p class="sec-lead">Chaque fichier est vérifié à son arrivée. Les erreurs sont corrigées ou isolées automatiquement, et chaque exécution est testée.</p>
         </div>
       </div>
-      <div class="grid g-6" id="kpis"></div>
-      <div class="grid g-21">
-        <div class="card"><div class="card-h"><div><div class="card-t">Produit net bancaire mensuel, par composante</div><div class="card-s">Frais, agios, commissions d'interchange, marge d'intérêt sur crédits (estimation)</div></div><span class="tag da">Analyse</span></div><div class="chart" id="c-nbi"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Encours de dépôts</div><div class="card-s">Comptes courants créditeurs + épargne, fin de mois</div></div></div><div class="chart" id="c-deposits"></div></div>
-      </div>
-      <div class="grid g-2">
-        <div class="card"><div class="card-h"><div><div class="card-t">Dépenses carte par catégorie</div><div class="card-s">Volume des 12 derniers mois, paiements acceptés</div></div></div><div class="chart" id="c-categories"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Clients entrants et sortants</div><div class="card-s">Conquête et attrition, chaque mois</div></div></div><div class="chart" id="c-flows"></div></div>
-      </div>
-      <div class="card"><div class="card-h"><div><div class="card-t">Performance par région</div><div class="card-s">Clients, dépôts, attrition et défaut des emprunteurs</div></div><span class="tag da">SQL · gold.mart_region</span></div><table class="table" id="t-regions"></table></div>
-    </section>
-
-    <!-- ===================== CLIENTS ===================== -->
-    <section class="page" id="page-clients">
-      <div class="grid g-4" id="kpis-clients"></div>
-      <div class="grid g-21">
-        <div class="card"><div class="card-h"><div><div class="card-t">Rétention par cohorte d'entrée</div><div class="card-s">% des clients d'une cohorte encore actifs N mois après l'ouverture</div></div><span class="tag da">Cohortes</span></div><div class="chart tall" id="c-cohorts"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Segmentation RFM</div><div class="card-s">Récence, fréquence, montant sur 90 jours</div></div></div><div class="chart tall" id="c-rfm"></div></div>
-      </div>
-      <div class="card" style="margin-bottom:16px"><div class="card-h"><div><div class="card-t">Personas comportementales</div><div class="card-s" id="personas-sub">Segmentation K-means des clients actifs</div></div><span class="tag ds">K-means</span></div><div class="personas" id="personas"></div></div>
-      <div class="grid g-3">
-        <div class="card"><div class="card-h"><div><div class="card-t">Modèle d'attrition : courbe de gains</div><div class="card-s">Part des partants captés en contactant les X % les plus à risque</div></div><span class="tag ds">ML</span></div><div class="chart" id="c-gains"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Ce qui annonce un départ</div><div class="card-s">Importance par permutation (perte d'AUC)</div></div></div><div class="chart" id="c-churn-imp"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Campagne de rétention ciblée</div><div class="card-s">Appeler les 10 % de clients les plus à risque</div></div></div><div id="campaign"></div></div>
-      </div>
-      <div class="card"><div class="card-h"><div><div class="card-t">Clients à contacter en priorité</div><div class="card-s">Score d'attrition à 90 jours, clients actifs : cliquez pour la vue 360°</div></div></div><div class="scroll"><table class="table" id="t-atrisk"></table></div></div>
-    </section>
-
-    <!-- ===================== FRAUDE ===================== -->
-    <section class="page" id="page-fraud">
-      <div class="grid g-6" id="kpis-fraud"></div>
-      <div class="grid g-21">
-        <div class="card"><div class="card-h"><div><div class="card-t">Fraudes confirmées par semaine</div><div class="card-s">Transactions contestées pour fraude, par semaine de paiement</div></div></div><div class="chart" id="c-fraud-weekly"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">La fraude se déclare en retard</div><div class="card-s">Jours entre le paiement et la contestation</div></div><span class="tag de">Latence des étiquettes</span></div><div class="chart" id="c-delay"></div></div>
-      </div>
-      <div class="grid g-2">
-        <div class="card"><div class="card-h"><div><div class="card-t">Taux de fraude selon l'heure</div><div class="card-s">% des autorisations confirmées frauduleuses</div></div></div><div class="chart" id="c-fraud-hour"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Taux de fraude par catégorie</div><div class="card-s">% des autorisations, du plus au moins exposé</div></div></div><div class="chart" id="c-fraud-cat"></div></div>
-      </div>
-      <div class="grid g-3">
-        <div class="card"><div class="card-h"><div><div class="card-t">Précision / rappel (test)</div><div class="card-s">Mois futurs jamais vus à l'entraînement</div></div><span class="tag ds">ML</span></div><div class="chart" id="c-pr"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Modèle contre règle métier</div><div class="card-s">Même période de test, seuil fixé au coût minimal</div></div></div><div id="fraud-compare"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Signaux les plus utiles</div><div class="card-s">Importance par permutation (perte de PR-AUC)</div></div></div><div class="chart" id="c-fraud-imp"></div></div>
-      </div>
-    </section>
-
-    <!-- ===================== CRÉDIT ===================== -->
-    <section class="page" id="page-credit">
-      <div class="grid g-6" id="kpis-credit"></div>
-      <div class="grid g-2">
-        <div class="card"><div class="card-h"><div><div class="card-t">Taux clients et Euribor 3 mois</div><div class="card-s">Taux moyen accordé par produit et taux de marché (moyenne mensuelle)</div></div><span class="tag real">Données réelles · API BCE</span></div><div class="chart" id="c-rates"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Courbes de millésime</div><div class="card-s">Défaut cumulé selon l'ancienneté du prêt, par trimestre d'octroi</div></div><span class="tag da">Vintage</span></div><div class="chart" id="c-vintage"></div></div>
-      </div>
-      <div class="grid g-3">
-        <div class="card"><div class="card-h"><div><div class="card-t">Défaut observé par classe de risque</div><div class="card-s">Classes A→E issues de la grille de score</div></div><span class="tag ds">Scorecard</span></div><div class="chart" id="c-grades"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Courbe ROC hors période</div><div class="card-s">Nouvelle grille contre ancienne note interne</div></div></div><div class="chart" id="c-roc"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Calibration</div><div class="card-s">Probabilité prédite contre défaut observé, par décile</div></div></div><div class="chart" id="c-calib"></div></div>
-      </div>
-      <div class="grid g-12">
-        <div class="card"><div class="card-h"><div><div class="card-t">Pouvoir prédictif des variables</div><div class="card-s">Valeur d'information (IV) ; retenues si IV ≥ 0,02</div></div></div><div class="chart tall" id="c-iv"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Grille de score</div><div class="card-s">Points attribués par variable et par tranche : 600 points = 30 bons payeurs pour 1 défaut, +40 points = risque divisé par 2</div></div><span class="tag ds">Explicable</span></div><div class="scroll" style="max-height:360px"><table class="table" id="t-scorecard"></table></div></div>
-      </div>
-    </section>
-
-    <!-- ===================== PLATEFORME ===================== -->
-    <section class="page" id="page-platform">
-      <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div><b>Architecture médaillon.</b> Bronze = brut et traçable (texte, fichier source, lot) · Silver = typé, dédoublonné, pseudonymisé · Gold = modèle en étoile et marts métier · ML = feature store. Chaque couche est testée avant d'alimenter la suivante.</div></div>
-      <div class="card" style="margin-bottom:16px"><div class="card-h"><div><div class="card-t">Flux de données de la dernière exécution</div><div class="card-s">Volumes réels, des fichiers sources aux tables de variables</div></div><span class="tag de">Lineage</span></div><div class="flow" id="flow"></div></div>
-      <div class="card" style="margin-bottom:16px"><div class="card-h"><div><div class="card-t">DAG de l'orchestrateur</div><div class="card-s" id="dag-sub"></div></div><span class="tag de">Orchestration</span></div><div class="dag" id="dag"></div></div>
-      <div class="grid g-2">
-        <div class="card"><div class="card-h"><div><div class="card-t">Ingestion par source</div><div class="card-s">Manifeste : fichiers, lignes, rejets (contrats de données)</div></div></div><table class="table" id="t-manifest"></table></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Ce que le pipeline a corrigé</div><div class="card-s">Doublons, arrivées tardives, quarantaine, normalisation</div></div><span class="tag de">Qualité</span></div><table class="table" id="t-dq"></table></div>
-      </div>
-      <div class="grid g-2">
-        <div class="card"><div class="card-h"><div><div class="card-t">Tests de qualité dbt</div><div class="card-s" id="tests-sub"></div></div></div><div class="chart short" id="c-tests"></div><div class="scroll" style="max-height:200px"><table class="table" id="t-tests"></table></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Tables par couche</div><div class="card-s">Entrepôt DuckDB, nombre de lignes</div></div></div><div class="scroll" style="max-height:420px"><table class="table" id="t-tables"></table></div></div>
-      </div>
-    </section>
-
-    <!-- ===================== MLOPS ===================== -->
-    <section class="page" id="page-mlops">
-      <div class="card" style="margin-bottom:16px"><div class="card-h"><div><div class="card-t">Registre des modèles</div><div class="card-s">Version champion, empreinte de l'artefact, métrique de référence</div></div><span class="tag ds">Registry</span></div><div class="reg" id="registry"></div></div>
-      <div class="grid g-2">
-        <div class="card"><div class="card-h"><div><div class="card-t">Dérive des variables du modèle de fraude</div><div class="card-s" id="psi-sub"></div></div><span class="tag ds">PSI</span></div><div class="chart tall" id="c-psi"></div></div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Le e-commerce progresse : dérive attendue</div><div class="card-s">Part des paiements e-commerce et PSI mensuel contre la période d'entraînement</div></div></div><div class="chart" id="c-ecom"></div><div class="card-foot" id="ecom-foot"></div></div>
-      </div>
-      <div class="grid g-2">
-        <div class="card"><div class="card-h"><div><div class="card-t">API de scoring</div><div class="card-s">FastAPI : les modèles du registre servis en temps réel</div></div><span class="tag de">Serving</span></div>
-          <div class="code"><span class="c"># lancer l'API</span>
-make api   <span class="c"># → http://localhost:8000/docs</span>
-
-<span class="k">POST</span> /score/fraud     <span class="s">{"amount": 640, "hour": 3, "is_foreign": 1, ...}</span>
-<span class="k">POST</span> /score/credit    <span class="s">{"debt_to_income": 0.31, "employment": "CDD", ...}</span>
-<span class="k">GET </span> /customers/{id}  <span class="s">vue 360° + scores</span>
-<span class="k">GET </span> /models          <span class="s">registre (versions, métriques)</span></div>
+      <div class="de-grid">
+        <div class="card big-card reveal">
+          <p class="card-label">Anomalies traitées automatiquement</p>
+          <p class="mega" id="de-total">0</p>
+          <div class="fix-list" id="de-fixes"></div>
         </div>
-        <div class="card"><div class="card-h"><div><div class="card-t">Cycle de vie d'un modèle</div><div class="card-s">Ce qui se passe à chaque exécution</div></div></div>
-          <table class="table"><tbody>
-            <tr><td><strong>1. Features</strong></td><td>dbt construit le feature store (schéma <span class="mono">ml</span>) sans fuite d'information du futur</td></tr>
-            <tr><td><strong>2. Entraînement</strong></td><td>découpage temporel, seuil au coût, validation hors période</td></tr>
-            <tr><td><strong>3. Registre</strong></td><td>artefact versionné + empreinte SHA-256 + métriques ; l'ancienne version est historisée</td></tr>
-            <tr><td><strong>4. Service</strong></td><td>l'API charge le champion ; scores clients réécrits dans l'entrepôt</td></tr>
-            <tr><td><strong>5. Surveillance</strong></td><td>PSI variables et score ; au-delà de 0,25, réentraînement</td></tr>
-          </tbody></table>
+        <div class="de-side">
+          <div class="card mini-card reveal" id="de-tests"></div>
+          <div class="card mini-card reveal" id="de-rgpd"></div>
+          <div class="card mini-card reveal" id="de-incr"></div>
         </div>
       </div>
-    </section>
-  </main>
-</div>
+    </div>
+  </section>
 
-<div class="overlay" id="overlay"></div>
-<div class="palette" id="palette" role="dialog" aria-label="Recherche client">
-  <input id="search" placeholder="Identifiant, segment, région, persona…" autocomplete="off">
-  <ul id="results"></ul>
-</div>
-<aside class="drawer" id="drawer" aria-label="Vue client 360°"><button class="drawer-close" id="drawer-close" type="button" aria-label="Fermer">✕</button><div id="c360"></div></aside>
+  <!-- ============================================================ 02 DATA ANALYSIS -->
+  <section class="sec alt" id="analyse">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">02</span>
+        <div>
+          <p class="kicker">Data analysis</p>
+          <h2>La banque <em>en un coup d'œil.</em></h2>
+          <p class="sec-lead">Quatre indicateurs de direction, recalculés et testés à chaque exécution. Choisissez-en un.</p>
+        </div>
+      </div>
+      <div class="card kpi-card reveal">
+        <div class="kpi-tabs" id="kpi-tabs" role="tablist"></div>
+        <div class="kpi-body">
+          <p class="kpi-insight" id="kpi-insight"></p>
+          <div class="chart" id="c-kpi" style="height:300px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- ============================================================ 03 DATA SCIENCE -->
+  <section class="sec" id="modeles">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">03</span>
+        <div>
+          <p class="kicker">Data science</p>
+          <h2>Quatre questions, <em>quatre modèles.</em></h2>
+          <p class="sec-lead">Chaque modèle est comparé à ce que la banque fait aujourd'hui, et mesuré sur une période qu'il n'a jamais vue.</p>
+        </div>
+      </div>
+      <div class="ml-tabs reveal" id="ml-tabs" role="tablist"></div>
+      <div class="card ml-card reveal">
+        <div class="ml-text">
+          <p class="ml-q" id="ml-q"></p>
+          <p class="ml-big" id="ml-big"></p>
+          <p class="ml-say" id="ml-say"></p>
+          <ul class="ml-facts" id="ml-facts"></ul>
+        </div>
+        <div class="ml-viz" id="ml-viz"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 04 SIMULATEUR -->
+  <section class="sec dark" id="simulateur">
+    <div class="glow g3"></div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">04</span>
+        <div>
+          <p class="kicker">Essayez</p>
+          <h2>Le score de crédit, <em>en direct.</em></h2>
+          <p class="sec-lead">La vraie grille du modèle, rejouée dans votre navigateur. Modifiez le dossier : le score se recalcule instantanément.</p>
+        </div>
+      </div>
+      <div class="sim reveal">
+        <form class="sim-form" id="sim-form" onsubmit="return false"></form>
+        <div class="sim-out">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 240 140" class="gauge" aria-hidden="true">
+              <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#e5484d"/><stop offset=".5" stop-color="#f2a600"/><stop offset="1" stop-color="#12b76a"/></linearGradient></defs>
+              <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14" stroke-linecap="round"/>
+              <path id="g-arc" d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+            </svg>
+            <div class="gauge-center">
+              <p class="score" id="s-score">—</p>
+              <p class="score-sub">points</p>
+            </div>
+          </div>
+          <div class="verdict">
+            <span class="grade" id="s-grade">–</span>
+            <div><p class="decision" id="s-decision"></p><p class="pd" id="s-pd"></p></div>
+          </div>
+          <div class="contrib" id="s-contrib"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 05 PRODUCTION -->
+  <section class="sec" id="production">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">05</span>
+        <div>
+          <p class="kicker">En production</p>
+          <h2>Industrialisé <em>de bout en bout.</em></h2>
+        </div>
+      </div>
+      <div class="prod-grid" id="prod"></div>
+      <div class="cta reveal">
+        <div>
+          <h3>Tout le détail est dans le dossier d'architecture.</h3>
+          <p>Schéma complet, modèle de données, qualité, choix techniques et passage au cloud.</p>
+        </div>
+        <div class="cta-btns">
+          <a class="btn big" href="architecture/BankLens_Architecture.pdf" target="_blank" rel="noopener">Lire le dossier (PDF)</a>
+          <a class="btn big ghost" href="https://github.com/andriantsoa777/banklens-data-platform" target="_blank" rel="noopener">Voir le code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>BankLens · Nirina Andriantsoa</span>
+    <span id="foot-note"></span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
 <script src="assets/echarts.min.js"></script>
 <script src="assets/app.js"></script>
 </body>

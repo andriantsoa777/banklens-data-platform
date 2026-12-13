@@ -14,7 +14,7 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-2.0-d28e05)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10-00a888)
 
-<img src="docs/screenshots/overview.png" alt="Vue d'ensemble du tableau de bord BankLens" width="100%">
+<img src="docs/screenshots/hero.png" alt="Page d'accueil de BankLens : le parcours de la donnée" width="100%">
 
 </div>
 
@@ -69,9 +69,9 @@ Le détail (schéma en étoile, qualité, choix et compromis, passage au cloud) 
 
 ## Data analysis
 
-PNB décomposé (frais, agios, interchange, marge d'intérêt), encours de dépôts, attrition, rétention par cohorte, segmentation RFM, profil de la fraude, courbes de millésime de crédit, taux clients comparés à l'Euribor, vue client 360° (recherche ⌘K).
+PNB décomposé (frais, agios, interchange, marge d'intérêt), encours de dépôts, attrition, rétention par cohorte, segmentation RFM, profil de la fraude, courbes de millésime de crédit, taux clients comparés à l'Euribor, vue client 360°. Le tableau de bord en présente l'essentiel : quatre indicateurs de direction, un graphique au choix.
 
-<img src="docs/screenshots/clients.png" alt="Clients et attrition" width="49%"> <img src="docs/screenshots/credit.png" alt="Risque de crédit" width="49%">
+<img src="docs/screenshots/donnees.png" alt="Qualité des données" width="49%"> <img src="docs/screenshots/analyse.png" alt="Indicateurs de direction" width="49%">
 
 ## Data science
 
@@ -89,7 +89,9 @@ curl -X POST localhost:8000/score/credit -H 'content-type: application/json' -d 
 # → score en points, classe A–E, probabilité de défaut à 9 mois et détail des points par variable
 ```
 
-<img src="docs/screenshots/fraud.png" alt="Fraude carte" width="49%"> <img src="docs/screenshots/mlops.png" alt="Modèles et MLOps" width="49%">
+<img src="docs/screenshots/modeles.png" alt="Les modèles comparés à l'existant" width="49%"> <img src="docs/screenshots/simulateur.png" alt="Simulateur de score de crédit" width="49%">
+
+Le **simulateur** rejoue la vraie grille de score dans le navigateur : on modifie le dossier, le score, la classe et la probabilité de défaut se recalculent.
 
 ## Lancer le projet
 
