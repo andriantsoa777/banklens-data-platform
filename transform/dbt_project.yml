@@ -1,0 +1,44 @@
+name: banklens
+version: "2.0.0"
+config-version: 2
+profile: banklens
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  observation_end: "2026-11-30"   # date d'arrêté des données
+  credit_horizon_months: 9         # horizon de la cible de défaut
+  churn_horizon_days: 90           # horizon de la cible d'attrition
+
+models:
+  banklens:
+    staging:
+      +schema: silver
+      +materialized: table
+      +tags: ["silver"]
+    core:
+      +schema: gold
+      +materialized: table
+      +tags: ["gold"]
+    marts:
+      +schema: gold
+      +materialized: table
+      +tags: ["gold", "analytics"]
+    ml:
+      +schema: ml
+      +materialized: table
+      +tags: ["ml", "feature_store"]
+    ops:
+      +schema: ops
+      +materialized: table
+      +tags: ["ops"]
+
+seeds:
+  banklens:
+    +schema: reference

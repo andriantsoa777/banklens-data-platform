@@ -1,0 +1,8 @@
+services:
+  api:
+    build: { context: ., args: { CUSTOMERS: "2000" } }
+    ports: ["8000:8000"]
+  dashboard:
+    image: nginx:alpine
+    volumes: ["./site:/usr/share/nginx/html:ro"]
+    ports: ["8080:80"]

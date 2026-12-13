@@ -1,0 +1,14 @@
+region_name,insee_code,prefecture
+Île-de-France,11,Paris
+Centre-Val de Loire,24,Orléans
+Bourgogne-Franche-Comté,27,Dijon
+Normandie,28,Rouen
+Hauts-de-France,32,Lille
+Grand Est,44,Strasbourg
+Pays de la Loire,52,Nantes
+Bretagne,53,Rennes
+Nouvelle-Aquitaine,75,Bordeaux
+Occitanie,76,Toulouse
+Auvergne-Rhône-Alpes,84,Lyon
+Provence-Alpes-Côte d'Azur,93,Marseille
+Corse,94,Ajaccio

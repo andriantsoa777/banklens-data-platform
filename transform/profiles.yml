@@ -1,0 +1,7 @@
+banklens:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('BANKLENS_WAREHOUSE', '../warehouse/banklens.duckdb') }}"
+      threads: 4

@@ -1,0 +1,20 @@
+[project]
+name = "banklens"
+version = "2.0.0"
+description = "Plateforme de données d'une banque de détail : ingénierie, analyse et data science, de la source à la décision."
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["transform", "site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008", "B023"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]

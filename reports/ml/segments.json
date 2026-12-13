@@ -1,0 +1,76 @@
+{
+  "k": 4,
+  "silhouette": {
+    "3": 0.155,
+    "4": 0.149,
+    "5": 0.137,
+    "6": 0.133,
+    "7": 0.144
+  },
+  "personas": [
+    {
+      "persona": "Fragiles",
+      "customers": 1630,
+      "age": 48.43,
+      "tenure_months": 81.71,
+      "monthly_income": 2142.45,
+      "avg_monthly_spend_3m": 705.15,
+      "avg_monthly_tx_3m": 12.84,
+      "ecom_share_3m": 0.22,
+      "current_balance": 3778.77,
+      "savings_balance": 10987.08,
+      "n_products": 2.25,
+      "digital_share": 0.48,
+      "loans_outstanding": 2977.71,
+      "share_pct": 36.8
+    },
+    {
+      "persona": "Peu engagés",
+      "customers": 1421,
+      "age": 47.42,
+      "tenure_months": 59.86,
+      "monthly_income": 2334.45,
+      "avg_monthly_spend_3m": 762.78,
+      "avg_monthly_tx_3m": 13.23,
+      "ecom_share_3m": 0.22,
+      "current_balance": 4149.43,
+      "savings_balance": 0.0,
+      "n_products": 1.0,
+      "digital_share": 0.51,
+      "loans_outstanding": 5263.58,
+      "share_pct": 32.1
+    },
+    {
+      "persona": "Patrimoniaux",
+      "customers": 695,
+      "age": 47.03,
+      "tenure_months": 105.37,
+      "monthly_income": 4106.02,
+      "avg_monthly_spend_3m": 1359.14,
+      "avg_monthly_tx_3m": 17.74,
+      "ecom_share_3m": 0.22,
+      "current_balance": 15712.98,
+      "savings_balance": 28747.6,
+      "n_products": 2.16,
+      "digital_share": 0.54,
+      "loans_outstanding": 59919.74,
+      "share_pct": 15.7
+    },
+    {
+      "persona": "Digitaux actifs",
+      "customers": 684,
+      "age": 40.77,
+      "tenure_months": 56.63,
+      "monthly_income": 4705.71,
+      "avg_monthly_spend_3m": 1830.17,
+      "avg_monthly_tx_3m": 22.31,
+      "ecom_share_3m": 0.22,
+      "current_balance": 6392.31,
+      "savings_balance": 16055.96,
+      "n_products": 1.83,
+      "digital_share": 0.6,
+      "loans_outstanding": 1675.33,
+      "share_pct": 15.4
+    }
+  ]
+}

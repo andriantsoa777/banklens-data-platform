@@ -1,0 +1,222 @@
+{
+  "model": "fraud",
+  "reference": "2025-04-01 → 2026-05-01",
+  "current": "2026-11",
+  "score_psi": 0.004,
+  "score_status": "stable",
+  "features": [
+    {
+      "feature": "is_new_merchant",
+      "psi": 0.0529,
+      "status": "stable"
+    },
+    {
+      "feature": "n_tx_90d",
+      "psi": 0.0127,
+      "status": "stable"
+    },
+    {
+      "feature": "is_ecom",
+      "psi": 0.0122,
+      "status": "stable"
+    },
+    {
+      "feature": "dow",
+      "psi": 0.0077,
+      "status": "stable"
+    },
+    {
+      "feature": "avg_amount_90d",
+      "psi": 0.003,
+      "status": "stable"
+    },
+    {
+      "feature": "is_new_country",
+      "psi": 0.0029,
+      "status": "stable"
+    },
+    {
+      "feature": "is_foreign",
+      "psi": 0.0022,
+      "status": "stable"
+    },
+    {
+      "feature": "merchant_high_risk",
+      "psi": 0.0022,
+      "status": "stable"
+    },
+    {
+      "feature": "n_foreign_prev_24h",
+      "psi": 0.0019,
+      "status": "stable"
+    },
+    {
+      "feature": "secs_since_prev",
+      "psi": 0.0011,
+      "status": "stable"
+    },
+    {
+      "feature": "n_tx_24h",
+      "psi": 0.0007,
+      "status": "stable"
+    },
+    {
+      "feature": "amount_prev_24h",
+      "psi": 0.0007,
+      "status": "stable"
+    },
+    {
+      "feature": "amount",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "feature": "log_amount",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "feature": "amount_ratio_90d",
+      "psi": 0.0002,
+      "status": "stable"
+    },
+    {
+      "feature": "hour",
+      "psi": 0.0001,
+      "status": "stable"
+    },
+    {
+      "feature": "is_night",
+      "psi": 0.0001,
+      "status": "stable"
+    },
+    {
+      "feature": "is_atm",
+      "psi": 0.0001,
+      "status": "stable"
+    },
+    {
+      "feature": "n_tx_1h",
+      "psi": 0.0001,
+      "status": "stable"
+    }
+  ],
+  "ecom_trend": [
+    {
+      "month": "2025-01",
+      "ecom_share_pct": 14.26,
+      "psi": 0.0101
+    },
+    {
+      "month": "2025-02",
+      "ecom_share_pct": 14.94,
+      "psi": 0.0066
+    },
+    {
+      "month": "2025-03",
+      "ecom_share_pct": 15.19,
+      "psi": 0.0055
+    },
+    {
+      "month": "2025-04",
+      "ecom_share_pct": 15.87,
+      "psi": 0.0031
+    },
+    {
+      "month": "2025-05",
+      "ecom_share_pct": 16.11,
+      "psi": 0.0024
+    },
+    {
+      "month": "2025-06",
+      "ecom_share_pct": 16.59,
+      "psi": 0.0013
+    },
+    {
+      "month": "2025-07",
+      "ecom_share_pct": 16.66,
+      "psi": 0.0012
+    },
+    {
+      "month": "2025-08",
+      "ecom_share_pct": 17.24,
+      "psi": 0.0004
+    },
+    {
+      "month": "2025-09",
+      "ecom_share_pct": 17.62,
+      "psi": 0.0001
+    },
+    {
+      "month": "2025-10",
+      "ecom_share_pct": 17.73,
+      "psi": 0.0
+    },
+    {
+      "month": "2025-11",
+      "ecom_share_pct": 18.13,
+      "psi": 0.0
+    },
+    {
+      "month": "2025-12",
+      "ecom_share_pct": 18.87,
+      "psi": 0.0006
+    },
+    {
+      "month": "2026-01",
+      "ecom_share_pct": 19.16,
+      "psi": 0.001
+    },
+    {
+      "month": "2026-02",
+      "ecom_share_pct": 19.26,
+      "psi": 0.0011
+    },
+    {
+      "month": "2026-03",
+      "ecom_share_pct": 19.57,
+      "psi": 0.0017
+    },
+    {
+      "month": "2026-04",
+      "ecom_share_pct": 19.96,
+      "psi": 0.0026
+    },
+    {
+      "month": "2026-05",
+      "ecom_share_pct": 20.53,
+      "psi": 0.0043
+    },
+    {
+      "month": "2026-06",
+      "ecom_share_pct": 20.97,
+      "psi": 0.0058
+    },
+    {
+      "month": "2026-07",
+      "ecom_share_pct": 21.05,
+      "psi": 0.0061
+    },
+    {
+      "month": "2026-08",
+      "ecom_share_pct": 21.22,
+      "psi": 0.0068
+    },
+    {
+      "month": "2026-09",
+      "ecom_share_pct": 21.8,
+      "psi": 0.0093
+    },
+    {
+      "month": "2026-10",
+      "ecom_share_pct": 22.1,
+      "psi": 0.0108
+    },
+    {
+      "month": "2026-11",
+      "ecom_share_pct": 22.38,
+      "psi": 0.0122
+    }
+  ],
+  "rule": "PSI < 0,10 stable · 0,10–0,25 à surveiller · > 0,25 dérive (réentraînement)"
+}

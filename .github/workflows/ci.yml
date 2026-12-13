@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Tests de bout en bout (banque de 300 clients, pipeline + dbt + modèles + API)
+        run: pytest -q
+      - name: Pipeline complet (1 000 clients) et tests dbt
+        run: BANKLENS_CUSTOMERS=1000 python -m banklens run --resimulate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rapports
+          path: |
+            reports/
+            transform/target/run_results.json

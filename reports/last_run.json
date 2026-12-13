@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T161736-807b",
+  "started_at": "2026-12-13T16:18:44+00:00",
+  "status": "success",
+  "seconds": 68.2,
+  "customers": 5000,
+  "as_of": null,
+  "tasks": [
+    {
+      "task": "extract_ecb",
+      "layer": "Ingestion",
+      "description": "Euribor 3M depuis l'API BCE (cache si panne)",
+      "deps": [],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 3.7,
+      "output": {
+        "status": "api",
+        "rows": 47,
+        "last_period": "2026-11"
+      }
+    },
+    {
+      "task": "simulate_sources",
+      "layer": "Sources",
+      "description": "Systèmes sources de la banque (simulés)",
+      "deps": [
+        "extract_ecb"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 0.0,
+      "output": {
+        "skipped": "sources déjà présentes (--resimulate pour régénérer)"
+      }
+    },
+    {
+      "task": "land_files",
+      "layer": "Ingestion",
+      "description": "Dépôt des fichiers en zone d'atterrissage",
+      "deps": [
+        "simulate_sources"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 0.9,
+      "output": {
+        "new_files": 335
+      }
+    },
+    {
+      "task": "ingest_bronze",
+      "layer": "Bronze",
+      "description": "Contrats, manifeste, chargement incrémental",
+      "deps": [
+        "land_files"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 10.8,
+      "output": {
+        "batch_id": "20261213T161740-380e81",
+        "sources": {
+          "customers": {
+            "files": 5,
+            "rows": 403,
+            "rejected": 0
+          },
+          "accounts": {
+            "files": 5,
+            "rows": 43448,
+            "rejected": 0
+          },
+          "movements": {
+            "files": 147,
+            "rows": 164516,
+            "rejected": 0
+          },
+          "card_authorizations": {
+            "files": 153,
+            "rows": 353029,
+            "rejected": 0
+          },
+          "card_disputes": {
+            "files": 5,
+            "rows": 414,
+            "rejected": 0
+          },
+          "loans": {
+            "files": 0,
+            "rows": 0,
+            "rejected": 0
+          },
+          "loan_payments": {
+            "files": 5,
+            "rows": 10886,
+            "rejected": 0
+          },
+          "crm_interactions": {
+            "files": 5,
+            "rows": 6485,
+            "rejected": 0
+          },
+          "merchants": {
+            "files": 0,
+            "rows": 0,
+            "rejected": 0
+          }
+        }
+      }
+    },
+    {
+      "task": "dbt_build",
+      "layer": "Silver / Gold",
+      "description": "Modèles dbt + tests de qualité",
+      "deps": [
+        "ingest_bronze"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 14.6,
+      "output": {
+        "by_type": {
+          "model": {
+            "success": 39
+          },
+          "seed": {
+            "success": 1
+          },
+          "test": {
+            "pass": 43,
+            "warn": 1
+          }
+        },
+        "elapsed_s": 10.0
+      }
+    },
+    {
+      "task": "train_fraud",
+      "layer": "ML",
+      "description": "Détection de fraude",
+      "deps": [
+        "dbt_build"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 21.3,
+      "output": {
+        "pr_auc": 0.7768,
+        "recall": 0.9133,
+        "precision": 0.314
+      }
+    },
+    {
+      "task": "train_credit",
+      "layer": "ML",
+      "description": "Grille de score crédit",
+      "deps": [
+        "dbt_build"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 1.2,
+      "output": {
+        "oot_auc": 0.7241,
+        "cv_auc": 0.717
+      }
+    },
+    {
+      "task": "train_churn",
+      "layer": "ML",
+      "description": "Attrition à 90 jours",
+      "deps": [
+        "dbt_build"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 10.9,
+      "output": {
+        "auc": 0.8657,
+        "lift_top10": 6.45
+      }
+    },
+    {
+      "task": "train_segments",
+      "layer": "ML",
+      "description": "Segmentation clients",
+      "deps": [
+        "dbt_build"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 1.6,
+      "output": {
+        "k": 4,
+        "silhouette": 0.149
+      }
+    },
+    {
+      "task": "monitor_models",
+      "layer": "MLOps",
+      "description": "Dérive des données (PSI)",
+      "deps": [
+        "train_fraud"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 3.1,
+      "output": {
+        "score_psi": 0.004,
+        "worst_feature": "is_new_merchant",
+        "worst_psi": 0.0529
+      }
+    },
+    {
+      "task": "export_dashboard",
+      "layer": "Restitution",
+      "description": "Données du tableau de bord",
+      "deps": [
+        "train_fraud",
+        "train_credit",
+        "train_churn",
+        "train_segments",
+        "monitor_models"
+      ],
+      "status": "success",
+      "attempts": 1,
+      "seconds": 0.1,
+      "output": {
+        "file": "site/data/dashboard.json",
+        "kb": 256
+      }
+    }
+  ]
+}

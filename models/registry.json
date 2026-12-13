@@ -1,0 +1,271 @@
+{
+  "models": {
+    "fraud": {
+      "champion": {
+        "name": "fraud",
+        "version": "20261213.1618-bdd974",
+        "artifact": "fraud.pkl",
+        "sha256_12": "bdd9742aed4c",
+        "trained_at": "2026-12-13T16:18:27+00:00",
+        "features": [
+          "amount",
+          "log_amount",
+          "hour",
+          "dow",
+          "is_night",
+          "is_foreign",
+          "merchant_high_risk",
+          "is_ecom",
+          "is_atm",
+          "n_tx_1h",
+          "n_tx_24h",
+          "amount_prev_24h",
+          "n_foreign_prev_24h",
+          "avg_amount_90d",
+          "n_tx_90d",
+          "secs_since_prev",
+          "is_new_merchant",
+          "is_new_country",
+          "amount_ratio_90d",
+          "category"
+        ],
+        "threshold": 0.008322234757025383,
+        "headline": "PR-AUC 0.777",
+        "metrics": {
+          "roc_auc": 0.9941,
+          "gini": 0.9882,
+          "pr_auc": 0.7768,
+          "ks": 0.9409,
+          "n": 208163,
+          "positives": 196,
+          "base_rate": 0.00094
+        },
+        "train_window": "→ 2026-05-01",
+        "categories": [
+          "Carburant",
+          "E-commerce",
+          "Loisirs",
+          "Mode",
+          "Restaurant",
+          "Retrait DAB",
+          "Santé",
+          "Supermarché",
+          "Transport",
+          "Voyage",
+          "Électronique"
+        ]
+      },
+      "history": [
+        {
+          "version": "20261213.1611-9a8921",
+          "trained_at": "2026-12-13T16:11:58+00:00",
+          "headline": "PR-AUC 0.771"
+        },
+        {
+          "version": "20261213.1607-f8aec2",
+          "trained_at": "2026-12-13T16:07:21+00:00",
+          "headline": "PR-AUC 0.817"
+        },
+        {
+          "version": "20261213.1602-ecee7f",
+          "trained_at": "2026-12-13T16:02:58+00:00",
+          "headline": "PR-AUC 0.817"
+        },
+        {
+          "version": "20261213.1558-5bffd3",
+          "trained_at": "2026-12-13T15:58:23+00:00",
+          "headline": "PR-AUC 0.801"
+        },
+        {
+          "version": "20261213.1556-76ce13",
+          "trained_at": "2026-12-13T15:56:08+00:00",
+          "headline": "PR-AUC 0.800"
+        }
+      ]
+    },
+    "credit": {
+      "champion": {
+        "name": "credit",
+        "version": "20261213.1618-3eac94",
+        "artifact": "credit.pkl",
+        "sha256_12": "3eac94ceabaf",
+        "trained_at": "2026-12-13T16:18:28+00:00",
+        "features": [
+          "debt_to_income",
+          "age_at_origination",
+          "tenure_months",
+          "avg_balance_90d",
+          "min_balance_90d",
+          "days_negative_90d",
+          "savings_at_origination",
+          "income_cv_90d",
+          "card_spend_to_income",
+          "term_months",
+          "principal",
+          "product",
+          "employment",
+          "segment"
+        ],
+        "headline": "AUC hors période 0.724",
+        "metrics": {
+          "roc_auc": 0.7241,
+          "gini": 0.4482,
+          "pr_auc": 0.1613,
+          "ks": 0.4158,
+          "n": 349,
+          "positives": 22,
+          "base_rate": 0.06304,
+          "brier": 0.0583
+        },
+        "cv_auc": 0.717
+      },
+      "history": [
+        {
+          "version": "20261213.1612-1b601e",
+          "trained_at": "2026-12-13T16:12:00+00:00",
+          "headline": "AUC hors période 0.724"
+        },
+        {
+          "version": "20261213.1607-044b24",
+          "trained_at": "2026-12-13T16:07:23+00:00",
+          "headline": "AUC hors période 0.724"
+        },
+        {
+          "version": "20261213.1603-ca6031",
+          "trained_at": "2026-12-13T16:03:00+00:00",
+          "headline": "AUC hors période 0.733"
+        },
+        {
+          "version": "20261213.1558-909a71",
+          "trained_at": "2026-12-13T15:58:24+00:00",
+          "headline": "AUC hors période 0.731"
+        },
+        {
+          "version": "20261213.1556-6efc24",
+          "trained_at": "2026-12-13T15:56:09+00:00",
+          "headline": "AUC hors période 0.731"
+        }
+      ]
+    },
+    "churn": {
+      "champion": {
+        "name": "churn",
+        "version": "20261213.1618-34d17a",
+        "artifact": "churn.pkl",
+        "sha256_12": "34d17ad59f4c",
+        "trained_at": "2026-12-13T16:18:39+00:00",
+        "features": [
+          "n_tx_1m",
+          "n_tx_3m",
+          "n_tx_6m",
+          "spend_1m",
+          "spend_3m",
+          "complaints_3m",
+          "unresolved_3m",
+          "avg_satisfaction_3m",
+          "fees_3m",
+          "days_negative_3m",
+          "avg_balance_3m",
+          "eom_savings_balance",
+          "income_3m",
+          "digital_share_6m",
+          "age",
+          "monthly_income",
+          "tenure_months",
+          "n_products",
+          "activity_trend",
+          "days_since_last_tx",
+          "segment",
+          "acquisition_channel"
+        ],
+        "headline": "AUC 0.866",
+        "metrics": {
+          "roc_auc": 0.8657,
+          "gini": 0.7314,
+          "pr_auc": 0.4475,
+          "ks": 0.5896,
+          "n": 21518,
+          "positives": 543,
+          "base_rate": 0.02523
+        }
+      },
+      "history": [
+        {
+          "version": "20261213.1612-8b02dc",
+          "trained_at": "2026-12-13T16:12:43+00:00",
+          "headline": "AUC 0.861"
+        },
+        {
+          "version": "20261213.1607-b65673",
+          "trained_at": "2026-12-13T16:07:34+00:00",
+          "headline": "AUC 0.868"
+        },
+        {
+          "version": "20261213.1603-746810",
+          "trained_at": "2026-12-13T16:03:08+00:00",
+          "headline": "AUC 0.862"
+        },
+        {
+          "version": "20261213.1558-155677",
+          "trained_at": "2026-12-13T15:58:34+00:00",
+          "headline": "AUC 0.887"
+        },
+        {
+          "version": "20261213.1556-07c5c8",
+          "trained_at": "2026-12-13T15:56:19+00:00",
+          "headline": "AUC 0.885"
+        }
+      ]
+    },
+    "segments": {
+      "champion": {
+        "name": "segments",
+        "version": "20261213.1618-989fcc",
+        "artifact": "segments.pkl",
+        "sha256_12": "989fccd4d020",
+        "trained_at": "2026-12-13T16:18:41+00:00",
+        "features": [
+          "age",
+          "tenure_months",
+          "monthly_income",
+          "avg_monthly_spend_3m",
+          "avg_monthly_tx_3m",
+          "ecom_share_3m",
+          "current_balance",
+          "savings_balance",
+          "n_products",
+          "digital_share",
+          "loans_outstanding"
+        ],
+        "headline": "k=4, silhouette 0.15"
+      },
+      "history": [
+        {
+          "version": "20261213.1612-aa023d",
+          "trained_at": "2026-12-13T16:12:10+00:00",
+          "headline": "k=4, silhouette 0.15"
+        },
+        {
+          "version": "20261213.1607-232219",
+          "trained_at": "2026-12-13T16:07:36+00:00",
+          "headline": "k=4, silhouette 0.16"
+        },
+        {
+          "version": "20261213.1603-1248e0",
+          "trained_at": "2026-12-13T16:03:10+00:00",
+          "headline": "k=4, silhouette 0.18"
+        },
+        {
+          "version": "20261213.1558-10ff7d",
+          "trained_at": "2026-12-13T15:58:36+00:00",
+          "headline": "k=5, silhouette 0.17"
+        },
+        {
+          "version": "20261213.1556-9b798d",
+          "trained_at": "2026-12-13T15:56:21+00:00",
+          "headline": "k=4, silhouette 0.18"
+        }
+      ]
+    }
+  }
+}

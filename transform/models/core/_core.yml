@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Client, état courant. Grain = un client.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: dim_customer_history
+    description: Client historisé (SCD2). Grain = une version d'un client.
+    columns:
+      - name: customer_sk
+        data_tests: [unique, not_null]
+  - name: dim_account
+    columns:
+      - name: account_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_customer'), field: customer_id}
+      - name: product_type
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['COURANT', 'LIVRET_A', 'PEL', 'ASSURANCE_VIE']}
+  - name: dim_merchant
+    columns:
+      - name: merchant_id
+        data_tests: [unique, not_null]
+  - name: fct_card_transactions
+    description: Autorisation carte. Grain = un événement d'autorisation (doublons de rejeu exclus).
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_customer'), field: customer_id}
+      - name: merchant_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_merchant'), field: merchant_id}
+  - name: fct_card_fraud_labels
+    columns:
+      - name: event_id
+        data_tests: [unique]
+      - name: label_delay_days
+        data_tests:
+          - dbt_utils_free_non_negative
+  - name: fct_loans
+    description: Prêt avec statut. Grain = un prêt.
+    columns:
+      - name: loan_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_customer'), field: customer_id}
+  - name: fct_daily_balance
+    description: Solde de fin de journée. Grain = compte × jour.

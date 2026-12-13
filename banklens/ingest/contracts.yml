@@ -1,0 +1,61 @@
+# Contrats de données : ce que chaque système source s'engage à livrer.
+# Un fichier qui ne respecte pas son contrat (colonne manquante, format illisible) part en quarantaine
+# et n'entre pas dans l'entrepôt ; le manifeste garde la trace du rejet et de sa cause.
+sources:
+  customers:
+    owner: Core banking (référentiel clients)
+    pattern: core_banking/customers/*.csv
+    format: csv
+    table: bronze.customers_raw
+    required: [customer_id, first_name, last_name, email, birth_date, region, segment, employment, income,
+               signup_date, op, extracted_at]
+    pii: [first_name, last_name, email, phone]
+  accounts:
+    owner: Core banking (comptes)
+    pattern: core_banking/accounts/*.csv
+    format: csv
+    table: bronze.accounts_raw
+    required: [account_id, customer_id, product_type, opened_at, status, overdraft_limit, opening_balance]
+  movements:
+    owner: Core banking (écritures)
+    pattern: core_banking/movements/*.csv
+    format: csv
+    table: bronze.movements_raw
+    required: [movement_id, account_id, booking_date, amount, direction, movement_type]
+  card_authorizations:
+    owner: Processeur monétique
+    pattern: card_processor/**/*.jsonl.gz
+    format: jsonl
+    table: bronze.card_authorizations_raw
+    required: [event_id, event_ts, card_id, account_id, merchant_id, amount, currency, channel, status]
+  card_disputes:
+    owner: Back-office litiges carte
+    pattern: card_disputes/*.csv
+    format: csv_comma
+    table: bronze.card_disputes_raw
+    required: [dispute_id, event_id, reported_at, reason, disputed_amount]
+  loans:
+    owner: Système de crédit
+    pattern: credit_system/loans/*.parquet
+    format: parquet
+    table: bronze.loans_raw
+    required: [loan_id, customer_id, product, principal, annual_rate_pct, term_months, monthly_payment,
+               origination_date]
+  loan_payments:
+    owner: Système de crédit
+    pattern: credit_system/payments/*.parquet
+    format: parquet
+    table: bronze.loan_payments_raw
+    required: [loan_id, installment_no, due_date, amount_due, amount_paid]
+  crm_interactions:
+    owner: CRM (API REST paginée)
+    pattern: crm_api/*/page_001.json
+    format: api_pages
+    table: bronze.crm_interactions_raw
+    required: [interaction_id, customer_id, created_at, channel, interaction_type]
+  merchants:
+    owner: Référentiel commerçants (MDM)
+    pattern: reference_data/merchants.csv
+    format: csv_comma
+    table: bronze.merchants_raw
+    required: [merchant_id, merchant_name, category, mcc, country]

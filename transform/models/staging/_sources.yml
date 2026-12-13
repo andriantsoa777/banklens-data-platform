@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Données brutes telles que livrées par les systèmes sources (texte), avec traçabilité de chargement.
+    schema: bronze
+    loaded_at_field: _ingested_at
+    tables:
+      - name: customers_raw
+        description: Référentiel clients (photo initiale + deltas mensuels INSERT/UPDATE), contient des données personnelles.
+      - name: accounts_raw
+        description: Export complet mensuel des comptes.
+      - name: movements_raw
+        description: Écritures quotidiennes du core banking (CSV, décimale virgule).
+      - name: card_authorizations_raw
+        description: Autorisations carte (JSON Lines), avec doublons de rejeu et arrivées tardives.
+      - name: card_disputes_raw
+        description: Contestations carte ; la fraude n'est connue qu'à leur réception.
+      - name: loans_raw
+      - name: loan_payments_raw
+      - name: crm_interactions_raw
+        description: Interactions CRM récupérées par l'API paginée.
+      - name: merchants_raw
+      - name: ecb_euribor_raw
+        description: Euribor 3 mois, moyenne mensuelle — source externe réelle (API BCE).

@@ -1,0 +1,9 @@
+.venv
+data/sources
+data/landing
+data/quarantine
+warehouse
+models
+transform/target
+transform/logs
+.git
